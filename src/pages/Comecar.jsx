@@ -272,14 +272,19 @@ export default function Comecar() {
 
   // Depois de a conta existir, as respostas seguem para a tabela dos
   // contactos, ja com nome e telemovel. Se falhar, nao se diz nada a ninguem.
-  function enviarRespostas() {
-    if (!respostas) return;
+  /* 05/12/2026 (o caso do Estúdio Cabral): o registo chega SEMPRE ao CRM,
+     mesmo sem as perguntas de entrada e mesmo quando o email já tinha conta.
+     Antes, nesse caso, não ficava nada guardado — nem as respostas. */
+  function enviarRespostas(nota = '') {
     enviarContacto({
       nome: conta.nome.trim(),
       negocio: `${barbearia.nome.trim()} (${slug})`,
       telefone: telefoneLimpo(conta.telefone),
       email: conta.email.trim().toLowerCase(),
-      mensagem: textoRespostas(respostas),
+      mensagem: [nota,
+        `Registo no site: ${tipo || 'barbearia'} · ${barbeiros} profissional(is) · plano ${planoId} (${periodo}).`,
+        barbearia.morada.trim() ? `Morada: ${barbearia.morada.trim()}` : '',
+        respostas ? textoRespostas(respostas) : ''].filter(Boolean).join('\n'),
     }).catch(() => {});
   }
 
@@ -363,6 +368,8 @@ export default function Comecar() {
         const m = (error.message || '').toLowerCase();
         if (/already registered|already been registered|user already/.test(m)) {
           // 02/11/2026: não se diz que o email já tem conta (ver nota acima).
+          // 05/12/2026: mas o pedido fica no CRM (e liga-se-lhe hoje).
+          enviarRespostas('⚠️ Este email JÁ TINHA CONTA — a barbearia não foi criada. Dar-lhe acesso (link de entrada no CRM).');
           setFeito(true);
         } else if (/rate|too many/.test(m)) {
           setErro('Já foram feitas várias tentativas. Espera um minuto e tenta outra vez.');
@@ -383,6 +390,7 @@ export default function Comecar() {
        * email. Quem já tem conta entra no painel com a palavra-passe dela.
        */
       if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        enviarRespostas('⚠️ Este email JÁ TINHA CONTA — a barbearia não foi criada. Dar-lhe acesso (link de entrada no CRM).');
         setFeito(true);
         return;
       }
@@ -414,7 +422,7 @@ export default function Comecar() {
   if (feito) {
     return (
       <>
-        <Seo titulo="Confirma o teu email" caminho="/comecar" noindex />
+        <Seo titulo="Recebemos o teu registo" caminho="/comecar" noindex />
         <main style={{ maxWidth: 620, margin: '0 auto',
         /* Os lados um a um, e nunca o atalho `padding`: um `padding` inline
            reescreve os quatro de uma vez e apaga, sem avisar, qualquer
@@ -432,22 +440,23 @@ export default function Comecar() {
             <Mail size={26} style={{ color: 'var(--cv-amarelo-texto)' }} />
           </div>
           <h1 style={{ fontSize: 30, lineHeight: 1.2, margin: '0 0 14px' }}>
-            Falta um passo: confirma o teu email
+            Recebemos o teu registo
           </h1>
+          {/* 05/12/2026: a confirmação de email está desligada — NÃO sai email nenhum.
+              Este ecrã só aparece quando o email já tinha conta. Antes dizia
+              «enviámos uma mensagem» e a pessoa ficava à espera de um email que
+              nunca vinha (Estúdio Cabral). Agora diz o que fazer, e o pedido
+              já entrou no CRM: ligamos-lhe hoje. */}
           <p style={{ fontSize: 16, lineHeight: 1.6, opacity: .85 }}>
-            Enviámos uma mensagem para <strong>{conta.email.trim().toLowerCase()}</strong>.
-            Clica no link e entras logo no painel de <strong>{barbearia.nome.trim()}</strong>.
+            O <strong>{conta.email.trim().toLowerCase()}</strong> já está ligado a uma conta nossa
+            (por exemplo, se já marcaste numa barbearia que usa a Convecta).
           </p>
-          {/* Dizer de onde vem a mensagem resolve metade dos "nao recebi": a
-              pessoa sabe o que procurar numa caixa cheia. */}
+          <p style={{ fontSize: 16, lineHeight: 1.6, opacity: .85, marginTop: 12 }}>
+            <a href={`${PAINEL}/entrar`} style={{ fontWeight: 700 }}>Entra no painel</a> com a palavra-passe dessa conta
+            (se não te lembras dela, lá carregas em «Esqueci-me»).
+          </p>
           <p style={{ fontSize: 15, lineHeight: 1.6, opacity: .85, marginTop: 18 }}>
-            Se não estiver na caixa de entrada, <strong>procura no spam ou no lixo</strong> —
-            é a primeira vez que te escrevemos e é aí que costuma cair.
-          </p>
-          {/* 02/11/2026: quem já tinha conta (cliente de uma barbearia, por exemplo) vê este
-              mesmo ecrã — não se diz se o email existe. A saída é entrar no painel. */}
-          <p style={{ fontSize: 15, lineHeight: 1.6, opacity: .85, marginTop: 12 }}>
-            Já tinhas conta com este email? Então não chega mensagem nenhuma: <a href={`${PAINEL}/entrar`} style={{ fontWeight: 700 }}>entra no painel</a> com a tua palavra-passe e cria lá o teu negócio.
+            Não te lembras ou não dá? Não faz mal: <strong>já recebemos o teu pedido e vamos ligar-te hoje</strong> para te dar acesso a <strong>{barbearia.nome.trim()}</strong>.
           </p>
           <div style={{
             marginTop: 28, padding: 16, borderRadius: 12,
@@ -458,7 +467,7 @@ export default function Comecar() {
             preenches no painel, quando quiseres.
           </div>
           <p style={{ ...ajuda, marginTop: 24 }}>
-            Não chegou em poucos minutos? <Link to="/contacto">Fala connosco</Link> e
+            Preferes não esperar? <Link to="/contacto">Fala connosco</Link> e
             resolvemos em cima da hora.
           </p>
         </main>
