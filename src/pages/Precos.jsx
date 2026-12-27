@@ -67,7 +67,7 @@ export default function Precos() {
           <ScrollReveal>
             <div className="text-center mb-12">
               <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">Sem letras pequenas</p>
-              <h2 className="font-heading text-3xl lg:text-5xl text-ink leading-tight">O que a mensalidade inclui — e o que não inclui</h2>
+              <h2 className="font-heading text-3xl lg:text-5xl text-ink leading-tight">O que a mensalidade inclui — <span className="cv-marca">e o que não inclui</span></h2>
             </div>
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -77,7 +77,7 @@ export default function Precos() {
                 <ul className="space-y-3">
                   {INCLUI.map((t) => (
                     <li key={t} className="flex items-start gap-3 text-sm text-ink-2 leading-relaxed">
-                      <span className="w-5 h-5 rounded-full bg-[var(--cv-amarelo)] flex items-center justify-center shrink-0 mt-0.5"><Check size={12} strokeWidth={3} color="#111" /></span>
+                      <span className="w-5 h-5 rounded-full bg-ink flex items-center justify-center shrink-0 mt-0.5"><Check size={12} strokeWidth={3} color="#fff" /></span>
                       {t}
                     </li>
                   ))}
@@ -90,7 +90,7 @@ export default function Precos() {
                 <ul className="space-y-3">
                   {NAO_INCLUI.map((t) => (
                     <li key={t} className="flex items-start gap-3 text-sm text-ink-2 leading-relaxed">
-                      <span className="w-5 h-5 rounded-full bg-[rgba(36,32,28,0.06)] flex items-center justify-center shrink-0 mt-0.5"><X size={12} strokeWidth={3} color="#111" /></span>
+                      <span className="w-5 h-5 rounded-full bg-cinza flex items-center justify-center shrink-0 mt-0.5"><X size={12} strokeWidth={3} color="#202124" /></span>
                       {t}
                     </li>
                   ))}
@@ -108,8 +108,8 @@ export default function Precos() {
       <section style={{ backgroundColor: "var(--cv-ground)" }} className="py-20 lg:py-28 px-6 lg:px-12 text-ink">
         <div className="max-w-3xl mx-auto">
           <ScrollReveal>
-            <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">Contas de quem trabalha</p>
-            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-6 leading-tight">Quanto custa não ter marcações online?</h2>
+            <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">Contas de quem trabalha</p>
+            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-6 leading-tight">Quanto custa <span className="cv-marca">não ter marcações online?</span></h2>
             <div className="space-y-5 text-ink-2 text-base leading-relaxed">
               <p>
                 Um corte de 15 € que fica por marcar porque o cliente escreveu no WhatsApp às 22h e tu só viste de manhã — e ele entretanto foi a outro lado — custa 15 €. Uma hora marcada duas vezes por engano, um cliente que apareceu e outro que teve de esperar, custa mais do que dinheiro.
@@ -133,13 +133,13 @@ export default function Precos() {
         <div className="max-w-3xl mx-auto">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-2">Sobre o preço</p>
-            <h2 className="font-heading text-3xl text-ink mb-8">Perguntas frequentes</h2>
+            <h2 className="font-heading text-3xl text-ink mb-8">Perguntas <span className="cv-marca">frequentes</span></h2>
             <div className="space-y-3">
               {PERGUNTAS.map((p) => (
                 <details key={p.q} className="p-4 rounded-xl bg-light border border-linha group cursor-pointer">
                   <summary className="text-ink font-bold text-sm flex items-center justify-between gap-4">
                     <span>{p.q}</span>
-                    <span className="text-[var(--cv-amarelo-texto)] group-open:rotate-180 transition-transform">↓</span>
+                    <span className="text-ink-3 group-open:rotate-180 transition-transform">↓</span>
                   </summary>
                   <p className="text-ink-2 text-sm mt-3 leading-relaxed">{p.a}</p>
                 </details>
@@ -149,7 +149,7 @@ export default function Precos() {
         </div>
       </section>
 
-      <CtaSection title="Zero comissões. Começa hoje, sem cartão." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco" />
+      <CtaSection title="Zero comissões. Começa hoje, sem cartão." italico="Começa hoje, sem cartão." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco" />
 
       {/* No telemóvel esta página tem dez ecrãs: o botão tem de
           voltar sozinho quando o de cima já saiu de vista. */}

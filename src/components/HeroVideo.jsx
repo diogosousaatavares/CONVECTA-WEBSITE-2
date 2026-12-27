@@ -30,37 +30,45 @@ const VIDEO = {
 };
 
 const CSS = `
-.hv { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: #14110e; color: #fff; isolation: isolate; }
+.hv { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: #151618; color: #fff; isolation: isolate; }
 .hv-fundo, .hv-video, .hv-veu { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hv-fundo { background: #14110e url(${VIDEO.pc.poster}) center / cover no-repeat; z-index: -3; }
+.hv-fundo { background: #151618 url(${VIDEO.pc.poster}) center / cover no-repeat; z-index: -3; }
 .hv-video { object-fit: cover; z-index: -2; transform: translateZ(0); opacity: 0; transition: opacity .6s ease; background: transparent; }
 .hv-video.hv-pronto { opacity: 1; }
 .hv-veu { z-index: -1; background:
-  linear-gradient(90deg, rgba(14,12,10,.78) 0%, rgba(14,12,10,.45) 42%, rgba(14,12,10,.12) 70%, rgba(14,12,10,.25) 100%),
-  linear-gradient(180deg, rgba(14,12,10,.55) 0%, rgba(14,12,10,0) 22%, rgba(14,12,10,0) 55%, rgba(14,12,10,.7) 100%); }
+  linear-gradient(90deg, rgba(18,19,21,.78) 0%, rgba(18,19,21,.45) 42%, rgba(18,19,21,.12) 70%, rgba(18,19,21,.25) 100%),
+  linear-gradient(180deg, rgba(18,19,21,.55) 0%, rgba(18,19,21,0) 22%, rgba(18,19,21,0) 55%, rgba(18,19,21,.7) 100%); }
 .hv-conteudo { width: 100%; padding-top: 120px; padding-bottom: 120px; }
-.hv-h1 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -0.01em; margin: 0; color: #fff; max-width: 15ch; text-wrap: balance; }
-.hv-h1 em { font-style: normal; color: var(--cv-amarelo); display: block; }
+.hv-h1 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1.06; letter-spacing: -0.055em; word-spacing: 0.06em; margin: 0; color: #fff; max-width: 15ch; text-wrap: balance; }
+.hv-h1 .cv-marca { display: block; }
+/* por cima do vídeo o botão é o contrário do resto do site: branco */
+.hv .cv-comecar { background: #fff; color: var(--cv-ink); animation-name: hvRespira; }
+.hv .cv-comecar:hover { background: var(--cv-cinza); }
+.hv .cv-comecar::after { background: linear-gradient(90deg, transparent, rgba(32,33,36,.1), transparent); }
+@keyframes hvRespira {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35), 0 10px 30px -12px rgba(0,0,0,.4); }
+  50%      { box-shadow: 0 0 0 12px rgba(255,255,255,0), 0 16px 40px -12px rgba(0,0,0,.5); }
+}
 .hv-texto { margin: 22px 0 36px; max-width: 28ch; font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,.85); }
 .hv-acoes { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
 .hv-linha { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 2px; }
 .hv-linha:hover { border-bottom-color: #fff; }
 .hv-nota { margin: 34px 0 0; font-size: 15px; color: rgba(255,255,255,.72); }
-.hv-mais:focus-visible { outline: 2px solid var(--cv-amarelo); outline-offset: 3px; }
+.hv-mais:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .hv-mais { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: rgba(255,255,255,.85); font: inherit; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
 .hv-mais svg { animation: hvDesce 2s ease-in-out infinite; }
 @keyframes hvDesce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
 @media (max-width: 767px) {
   .hv-fundo { background-image: url(${VIDEO.tlm.poster}); }
-  .hv-veu { background: linear-gradient(180deg, rgba(14,12,10,.5) 0%, rgba(14,12,10,0) 18%, rgba(14,12,10,.1) 45%, rgba(14,12,10,.86) 78%, rgba(14,12,10,.92) 100%); }
+  .hv-veu { background: linear-gradient(180deg, rgba(18,19,21,.5) 0%, rgba(18,19,21,0) 18%, rgba(18,19,21,.1) 45%, rgba(18,19,21,.86) 78%, rgba(18,19,21,.92) 100%); }
   .hv-conteudo { padding-top: 0; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .hv-h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
   .hv-texto, .hv-linha, .hv-nota { display: none; }
   .hv-acoes { margin-top: 26px; }
   .hv-mais { left: 24px; transform: none; flex-direction: row; gap: 10px; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (prefers-reduced-motion: reduce) { .hv-mais svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hv-mais svg { animation: none; } .hv .cv-comecar { animation: none; } }
 html.hv-a-ver .cv-aurora { display: none; }
 `;
 
@@ -122,7 +130,7 @@ export default function HeroVideo() {
 
   /*
    * Enquanto o topo está à vista, o fundo animado do site (as manchas
-   * amarelas do AmbientBackground, que ficam tapadas pelo vídeo) não se
+   * do AmbientBackground, que ficam tapadas pelo vídeo) não se
    * desenha — eram seis círculos enormes sempre a mexer, ao mesmo tempo
    * que o vídeo, e no computador travava. Quando o topo sai do ecrã, o
    * vídeo pára (não gasta nada lá em cima) e as manchas voltam.
@@ -156,7 +164,7 @@ export default function HeroVideo() {
 
       <div className="cv-wrap hv-conteudo">
         <h1 className="hv-h1">
-          Os teus clientes marcam sozinhos. <em>Tu só trabalhas.</em>
+          Os teus clientes marcam sozinhos. <em className="cv-marca">Tu só trabalhas.</em>
         </h1>
 
         <p className="hv-texto">Deixas de atender o telefone a meio de um cliente.</p>

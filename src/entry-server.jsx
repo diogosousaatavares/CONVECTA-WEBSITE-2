@@ -35,7 +35,9 @@ export function render(url) {
           const partes = [];
           const saida = new PassThrough();
           saida.on("data", (c) => partes.push(c));
-          saida.on("end", () => resolve({ html: Buffer.concat(partes).toString("utf8"), helmet: helmetContext.helmet }));
+          // O React 18 deixa um byte nulo quando uma letra com acento calha na
+          // fronteira de dois pedaços («marca\0ções»): tira-se aqui.
+          saida.on("end", () => resolve({ html: Buffer.concat(partes).toString("utf8").replace(/\u0000/g, ""), helmet: helmetContext.helmet }));
           saida.on("error", reject);
           pipeable.pipe(saida);
         },

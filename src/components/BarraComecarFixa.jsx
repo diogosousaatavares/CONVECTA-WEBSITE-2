@@ -62,7 +62,7 @@ function BarraAntiga({ alvo }) {
           position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
           display: flex; align-items: center; justify-content: space-between; gap: 12px;
           padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-          background: rgba(251,250,248,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          background: rgba(255,255,255,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
           border-top: 1px solid var(--cv-linha);
           transform: translateY(110%); transition: transform .28s ease;
         }
@@ -71,7 +71,7 @@ function BarraAntiga({ alvo }) {
         .cv-barra-fixa a {
           display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
           padding: 12px 18px; border-radius: 999px; text-decoration: none;
-          background: var(--cv-amarelo); color: var(--cv-amarelo-texto); font-weight: 700; font-size: 14px;
+          background: var(--cv-acento); color: var(--cv-acento-texto); font-weight: 700; font-size: 14px;
         }
         body.cv-com-barra .cv-wa-flutuante { bottom: calc(78px + env(safe-area-inset-bottom)); }
         @media (min-width: 900px) { .cv-barra-fixa { display: none; } }

@@ -7,7 +7,7 @@ import React from "react";
  * com o amarelo #ffe45f. A versao antiga ficou em /brand/convecta-logo-novo*
  * e ja nao e usada em lado nenhum.
  *
- * Os ficheiros tem fundo transparente: funcionam tanto no #FBFAF8 do site
+ * Os ficheiros tem fundo transparente: funcionam tanto no branco do site
  * como por cima de uma fotografia. O `light` e para fundo escuro, onde a
  * palavra passa a branca — nao se inverte a imagem a mao, que tornava o
  * amarelo azul.

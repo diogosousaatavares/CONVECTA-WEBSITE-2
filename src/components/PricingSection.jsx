@@ -100,20 +100,20 @@ export default function PricingSection({ nivelTitulo = "h2", semApelo = false })
 .pp-porque{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .pp-porque li{display:flex;gap:12px;align-items:flex-start}
 .pp-porque b{display:block;font-size:1.05rem}.pp-porque small{display:block;color:var(--cv-ink-2);font-size:.95rem;margin-top:2px}
-.pp-v{width:24px;height:24px;border-radius:50%;background:var(--cv-amarelo,#FEE96D);color:#111;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
-.pp-cartao{display:grid;gap:16px;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--cv-linha);box-shadow:0 24px 60px -36px rgba(0,0,0,.35);text-align:left}
+.pp-v{width:24px;height:24px;border-radius:50%;background:var(--cv-acento);color:var(--cv-acento-texto);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.pp-cartao{display:grid;gap:16px;padding:24px;border-radius:22px;background:#fff;box-shadow:0 24px 60px -36px rgba(32,33,36,.4);text-align:left}
 .pp-linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pp-campo{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--cv-linha);background:var(--cv-ground,#FBFAF8);font:inherit;font-size:1rem;color:var(--cv-ink)}
-.pp-campo:focus{outline:2px solid var(--cv-amarelo,#FEE96D);outline-offset:1px}
+.pp-campo{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--cv-linha);background:var(--cv-ground);font:inherit;font-size:1rem;color:var(--cv-ink)}
+.pp-campo:focus{outline:none;border-color:var(--cv-ink);background:#fff;box-shadow:0 0 0 3px rgba(32,33,36,.08)}
 .pp-rotulo{margin:0 0 8px;font-weight:700;font-size:.95rem}.pp-rotulo span{font-weight:500;color:var(--cv-ink-3)}
 .pp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .pp-chip{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--cv-linha);background:#fff;font:inherit;font-size:.92rem;font-weight:600;color:var(--cv-ink);cursor:pointer;transition:background .15s,border-color .15s}
-.pp-chip.on{background:var(--cv-amarelo,#FEE96D);border-color:transparent}
+.pp-chip.on{background:var(--cv-acento);color:var(--cv-acento-texto);border-color:transparent}
 .pp-erro{margin:0;color:#B42318;font-size:.92rem;font-weight:600}
 .pp-enviar{justify-content:center;width:100%}
 .pp-nota{margin:0;text-align:center;font-size:.85rem;color:var(--cv-ink-3)}
 .pp-feito{justify-items:start}
-.pp-ok{width:48px;height:48px;border-radius:50%;background:var(--cv-amarelo,#FEE96D);display:grid;place-items:center;color:#111}
+.pp-ok{width:48px;height:48px;border-radius:50%;background:var(--cv-acento);display:grid;place-items:center;color:var(--cv-acento-texto)}
 @media (max-width:860px){.pp-grelha{grid-template-columns:1fr}}
 @media (max-width:520px){.pp-linha2{grid-template-columns:1fr}.pp-cartao{padding:18px}}
 `}</style>
@@ -128,9 +128,9 @@ export default function PricingSection({ nivelTitulo = "h2", semApelo = false })
         <motion.div initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} style={{ textAlign: "center" }}>
           <p className="cv-olho" style={{ marginBottom: 14 }}>Preços</p>
           <Titulo className="cv-h2" style={{ margin: "0 auto", maxWidth: "18ch" }}>
-            Um preço à medida da tua barbearia.
+            Um preço à medida <span className="cv-marca">da tua barbearia.</span>
           </Titulo>
-          <p className="cv-texto" style={{ margin: "16px auto 0", maxWidth: "56ch" }}>
+          <p className="cv-texto" style={{ margin: "16px auto 0", maxWidth: "56ch", textWrap: "balance" }}>
             O preço varia com o que a tua barbearia precisa. Deixa o contacto e
             ligamos-te com uma proposta.
           </p>
@@ -160,7 +160,7 @@ export default function PricingSection({ nivelTitulo = "h2", semApelo = false })
             «Montar o meu negócio», logo a seguir aos planos. */}
         {!semApelo && <div className="pr-apelo">
           <div>
-            {React.createElement(NivelNome, { className: "cv-h3", style: { margin: 0 } }, "Vê-a com o teu nome, hoje.")}
+            {React.createElement(NivelNome, { className: "cv-h3", style: { margin: 0 } }, "Vê-a com o teu nome, ", <span key="i" className="cv-marca">hoje.</span>)}
           </div>
           <div className="pr-apelo-botoes">
             <Link className="cv-btn" to="/comecar">

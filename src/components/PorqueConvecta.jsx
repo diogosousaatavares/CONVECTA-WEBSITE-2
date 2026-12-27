@@ -135,7 +135,7 @@ export default function PorqueConvecta({ onFim, onSaltar }) {
   const cartao = {
     padding: '26px 24px', borderRadius: 18,
     border: '1px solid var(--cv-linha)', background: 'var(--cv-card)',
-    boxShadow: '0 10px 40px rgba(36,32,28,0.06)',
+    boxShadow: '0 10px 40px rgba(32,33,36,0.06)',
   };
 
   // ── Convite ─────────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ export default function PorqueConvecta({ onFim, onSaltar }) {
     return (
       <div style={cartao}>
         <p className="cv-olho" style={{ margin: '0 0 8px' }}>Antes de começar · 30 segundos</p>
-        <h1 style={{ fontSize: 28, lineHeight: 1.2, margin: '0 0 10px' }}>Primeiro, conta-nos do teu negócio.</h1>
+        <h1 style={{ fontSize: 28, lineHeight: 1.2, letterSpacing: '-.045em', margin: '0 0 10px' }}>Primeiro, conta-nos <span className="cv-marca">do teu negócio.</span></h1>
         <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--cv-ink-2)', margin: '0 0 22px' }}>
           Quatro perguntas, só a tocar. No fim mostramos-te o que muda com a Convecta — à medida do que nos disseres.
         </p>
@@ -165,7 +165,7 @@ export default function PorqueConvecta({ onFim, onSaltar }) {
     return (
       <motion.div style={cartao} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <p className="cv-olho" style={{ margin: '0 0 8px' }}>Com a Convecta</p>
-        <h1 style={{ fontSize: 26, lineHeight: 1.25, margin: '0 0 22px' }}>
+        <h1 style={{ fontSize: 26, lineHeight: 1.25, letterSpacing: '-.045em', margin: '0 0 22px' }}>
           É isto que muda no <span className="cv-marca">teu negócio</span>.
         </h1>
 
@@ -174,7 +174,7 @@ export default function PorqueConvecta({ onFim, onSaltar }) {
             <motion.div key={k} className="pc-fecho" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + k * 0.18 }}>
               <span className="pc-antes">{l.t}</span>
               <span className="pc-depois">
-                <Check size={16} style={{ flexShrink: 0, marginTop: 3, color: 'var(--cv-amarelo-texto)' }} />
+                <Check size={16} style={{ flexShrink: 0, marginTop: 3, color: 'var(--cv-ink)' }} />
                 <span>{l.extra ? <strong>{l.extra} </strong> : null}{l.d}</span>
               </span>
             </motion.div>
@@ -202,13 +202,13 @@ export default function PorqueConvecta({ onFim, onSaltar }) {
     <div style={cartao}>
       <div style={{ display: 'flex', gap: 6, marginBottom: 22 }} aria-label={`Pergunta ${i + 1} de ${total}`}>
         {PERGUNTAS.map((_, k) => (
-          <span key={k} style={{ flex: 1, height: 3, borderRadius: 2, background: k <= i ? 'var(--cv-amarelo)' : 'var(--cv-linha)', transition: 'background .3s' }} />
+          <span key={k} style={{ flex: 1, height: 3, borderRadius: 2, background: k <= i ? 'var(--cv-acento)' : 'var(--cv-linha)', transition: 'background .3s' }} />
         ))}
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div key={p.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22 }}>
-          <h2 style={{ fontSize: 22, lineHeight: 1.25, margin: '0 0 6px' }}>{p.titulo}</h2>
+          <h2 style={{ fontSize: 22, lineHeight: 1.25, letterSpacing: '-.04em', margin: '0 0 6px' }}>{p.titulo}</h2>
           {p.sub && <p style={{ fontSize: 14, color: 'var(--cv-ink-3)', margin: 0 }}>{p.sub}</p>}
 
           <div className="pc-opcoes">

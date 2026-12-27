@@ -24,5 +24,14 @@ Regras que importam:
   tem de bater certo com o do browser (nada de `<style>{…}</style>` com aspas
   dentro — CSS vai para `src/index.css`). Rotas novas entram em `ROTAS` no
   script e no `sitemap.xml`.
+- **A marca (kit de dezembro de 2026):** cinzento `#EBECEE`, branco, grafite
+  `#202124` e texto de apoio `#55565C`, em variáveis no `:root` de
+  `src/index.css` (`--cv-…`). O amarelo fica **só no símbolo do logótipo** —
+  não há variável amarela, de propósito. Letras: Manrope 400/700 e, na segunda
+  parte de cada título, Cormorant Garamond itálico (classe `cv-marca`, ou
+  `src/components/Marca.jsx` quando o título vem em texto). As fontes estão em
+  `public/fonts`, não no Google. O kit completo está no CRM, Inbound › Brand Kit.
+- **Imagem, vídeo ou página animada que muda = ficheiro com nome novo** (`-v2`,
+  `-v3`…): o site manda guardar as imagens 7 dias.
 - `npm run dev` para trabalhar; `npm run build` antes de fazer push — se a
   pré-renderização falhar, o Vercel não publica.

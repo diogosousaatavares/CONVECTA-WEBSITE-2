@@ -42,6 +42,7 @@ const h3 = (texto) => ({ tipo: "h3", texto });
 export const PILAR = {
   caminho: "/software-para-barbearias",
   titulo: "Software de marcações e gestão para barbearias",
+  italico: "para barbearias",
   tituloSeo: "Software de marcações para barbearias em Portugal — Convecta",
   descricao: `Software de marcações online e gestão para barbearias em Portugal: site de marcações com o nome da barbearia, agenda por barbeiro, caixa, comissões, stock e cartão de fidelidade. Preço à medida, sem comissões.`,
   olho: "Software para barbearias",
@@ -93,13 +94,14 @@ export const PILAR = {
     h2("Quem faz a Convecta", "quem"),
     p(`A Convecta é uma empresa portuguesa, com sede em Alfena, no concelho de Valongo, distrito do Porto. A equipa comercial visita as barbearias e configura o sistema com o dono; a equipa de suporte responde por telefone e WhatsApp em dias úteis; a equipa de produto constrói o sistema a partir do que ouve nas barbearias. O responsável é Diogo Tavares. Mais em [Sobre a Convecta](/sobre).`),
   ],
-  fecho: { titulo: "Experimenta na tua barbearia. 14 dias à experiência, sem comissões." },
+  fecho: { titulo: "Experimenta na tua barbearia. 14 dias à experiência, sem comissões.", italico: "14 dias à experiência, sem comissões." },
 };
 
 /* ───────────────────────────── Sobre ───────────────────────────── */
 export const SOBRE = {
   caminho: "/sobre",
   titulo: "Sobre a Convecta",
+  italico: "a Convecta",
   tituloSeo: "Sobre a Convecta — software de marcações online para barbearias, salões e estética",
   descricao: "A Convecta é uma empresa portuguesa de software de marcações online e gestão para barbearias, salões e estética, com sede no Porto. Quem somos, onde estamos, como trabalhamos e os dados legais.",
   olho: "Quem somos",
@@ -159,6 +161,7 @@ const funcionalidade = ({ caminho, titulo, tituloSeo, descricao, olho, lead, blo
 export const AGENDA = funcionalidade({
   caminho: "/agenda-online-barbearia",
   titulo: "Agenda online para barbearias",
+  italico: "para barbearias",
   tituloSeo: "Agenda online para barbearias — por barbeiro, sem sobreposições",
   descricao: "Agenda online para barbearia com uma coluna por barbeiro, notificação a cada marcação, confirmação em dois toques, bloqueio de horas e lista de espera. Sem marcações sobrepostas.",
   olho: "Agenda",
@@ -187,6 +190,7 @@ export const AGENDA = funcionalidade({
 export const MARCACOES = funcionalidade({
   caminho: "/marcacoes-online-barbearia",
   titulo: "Marcações online para barbearias",
+  italico: "para barbearias",
   tituloSeo: "Marcações online para barbearias — site próprio, três toques, sem app",
   descricao: "Marcações online 24/7 pelo site da tua barbearia, com o teu nome e cores: o cliente escolhe serviço, barbeiro e hora em três toques, sem instalar nada, e recebe os avisos no telemóvel.",
   olho: "Marcações online",
@@ -224,6 +228,7 @@ export const MARCACOES = funcionalidade({
 export const GESTAO = funcionalidade({
   caminho: "/gestao-barbearia",
   titulo: "Software de gestão para barbearias: caixa, stock e relatórios",
+  italico: "caixa, stock e relatórios",
   tituloSeo: "Software de gestão para barbearias — caixa, stock, relatórios e Excel",
   descricao: "Programa de gestão para barbearia: checkout com produtos, caixa do dia, stock e fornecedores, relatórios por barbeiro e serviço, e Excel mensal para o contabilista. Incluído em todos os planos.",
   olho: "Gestão",
@@ -254,6 +259,7 @@ export const GESTAO = funcionalidade({
 export const CLIENTES = funcionalidade({
   caminho: "/gestao-clientes-barbearia",
   titulo: "Gestão de clientes e cartão de fidelidade para barbearias",
+  italico: "para barbearias",
   tituloSeo: "Gestão de clientes para barbearias — histórico, aniversários e cartão de fidelidade",
   descricao: "Ficha de cliente com histórico de cortes, gastos e carimbos, aniversários, e cartão de fidelidade digital com corte grátis. Cada cliente que marca fica na tua base de dados, não na de um marketplace.",
   olho: "Clientes",
@@ -281,6 +287,7 @@ export const CLIENTES = funcionalidade({
 export const COMISSOES = funcionalidade({
   caminho: "/comissoes-barbeiros",
   titulo: "Comissões dos barbeiros: como funcionam na Convecta",
+  italico: "como funcionam na Convecta",
   tituloSeo: "Comissões dos barbeiros — percentagem por profissional, calculada no checkout",
   descricao: "Comissão em percentagem por barbeiro, calculada e guardada no momento do checkout, com conta-corrente por profissional. Cada barbeiro vê a conta dele; o dono vê todas.",
   olho: "Comissões",
@@ -307,6 +314,7 @@ export const COMISSOES = funcionalidade({
 export const APP = funcionalidade({
   caminho: "/app-para-barbearia",
   titulo: "Uma app com o nome da tua barbearia",
+  italico: "da tua barbearia",
   tituloSeo: "App para barbearia com o teu nome — sem App Store, instalável no telemóvel",
   descricao: "Uma app de marcações com o nome, o logótipo e as cores da tua barbearia, que o cliente instala a partir do browser, sem lojas de apps. Tu escolhes o design no painel e vês o resultado antes de publicar.",
   olho: "A app",
@@ -337,6 +345,7 @@ const comparacao = ({ chave, caminho, descricao, lead, intro, quando, tabela, fa
   return {
     caminho,
     titulo: `Convecta vs ${c.nome}`,
+    italico: `vs ${c.nome}`,
     tituloSeo: `Convecta vs ${c.nome} — comparação para barbearias e salões em Portugal (${VERIFICADO.slice(0, 4)})`,
     descricao,
     olho: "Comparação",
@@ -366,7 +375,7 @@ const comparacao = ({ chave, caminho, descricao, lead, intro, quando, tabela, fa
       { tipo: "ligacoes", itens: COMPARACOES_LIGACOES.filter((l) => l.caminho !== caminho) },
       p("A visão completa do que a Convecta faz está em [Software para barbearias](/software-para-barbearias); os planos em [Preços](/precos)."),
     ],
-    fecho: { titulo: "Sem comissões. Sem fidelização no mensal. 14 dias à experiência." },
+    fecho: { titulo: "Sem comissões. Sem fidelização no mensal. 14 dias à experiência.", italico: "14 dias à experiência." },
   };
 };
 
@@ -498,8 +507,8 @@ export const VS_ZAPPY = comparacao({
 /* ───────────── Páginas genéricas (16/10/2026): «marcações online» e
    «agendamento online» sem o nicho no nome, para quem pesquisa isso no
    Google sem dizer barbearia. ───────────── */
-const generica = ({ caminho, titulo, tituloSeo, descricao, olho, lead, blocos, faq }) => ({
-  caminho, titulo, tituloSeo, descricao, olho, lead, atualizado: "2026-10-16",
+const generica = ({ caminho, titulo, italico, tituloSeo, descricao, olho, lead, blocos, faq }) => ({
+  caminho, titulo, italico, tituloSeo, descricao, olho, lead, atualizado: "2026-10-16",
   migalhas: [{ nome: "Funcionalidades", caminho: "/funcionalidades" }],
   blocos: [
     ...blocos,
@@ -519,6 +528,7 @@ const generica = ({ caminho, titulo, tituloSeo, descricao, olho, lead, blocos, f
 export const MARCACOES_ONLINE = generica({
   caminho: "/marcacoes-online",
   titulo: "Marcações online para o teu negócio",
+  italico: "para o teu negócio",
   tituloSeo: "Marcações online — sistema de marcações para barbearias, salões, unhas e estética",
   descricao: "Sistema de marcações online em Portugal: os clientes marcam sozinhos no site do teu negócio, a qualquer hora, e tu recebes a notificação no telemóvel. Para barbearias, cabeleireiros, unhas, estética e clínicas. Preço à medida, sem comissões.",
   olho: "Marcações online",
@@ -566,6 +576,7 @@ export const MARCACOES_ONLINE = generica({
 export const AGENDAMENTO_ONLINE = generica({
   caminho: "/agendamento-online",
   titulo: "Agendamento online para barbearias, salões e estética",
+  italico: "para barbearias, salões e estética",
   tituloSeo: "Agendamento online — sistema de agendamento para barbearias, salões, unhas e estética",
   descricao: "Sistema de agendamento online em Portugal: agenda por profissional, os clientes agendam sozinhos pelo site do teu negócio, avisos automáticos, pagamento ao agendar e cartão de fidelidade. Preço à medida, sem comissões.",
   olho: "Agendamento online",

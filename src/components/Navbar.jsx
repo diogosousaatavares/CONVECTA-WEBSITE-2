@@ -61,22 +61,23 @@ export default function Navbar() {
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          backgroundColor: showSolid ? "rgba(251,250,248,0.9)" : "transparent",
+          backgroundColor: showSolid ? "rgba(255,255,255,0.88)" : "transparent",
           backdropFilter: showSolid ? "blur(18px)" : "none",
           WebkitBackdropFilter: showSolid ? "blur(18px)" : "none",
           borderBottom: showSolid ? "1px solid var(--cv-linha)" : "none",
         }}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-20 lg:h-24">
+        <div className="max-w-7xl mx-auto px-6 xl:px-12 flex items-center justify-between h-20 lg:h-24">
           <Link to="/" aria-label="Convecta — Início">
             <ConvectaLogo light={sobreVideo} />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-6">
+          {/* entre 1024 e 1280 px (tablet deitado) aperta-se um pouco, para caber tudo numa linha */}
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
                 <Link key={link.path} to={link.path}
-                  className="text-sm font-medium transition-colors relative flex items-center gap-1.5"
+                  className="text-[15px] xl:text-sm font-medium transition-colors relative flex items-center gap-1.5"
                   style={{ color: sobreVideo ? "rgba(255,255,255,.9)" : (location.pathname === link.path ? "var(--cv-ink)" : "var(--cv-ink-2)") }}>
                   {Icon && <Icon size={14} />}
                   {link.label}
@@ -88,9 +89,9 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="hidden lg:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap">
             <a href={PAINEL_ENTRAR}
-              className="text-sm font-semibold transition-opacity hover:opacity-70"
+              className="text-[15px] xl:text-sm font-semibold transition-opacity hover:opacity-70"
               style={{ color: sobreVideo ? "#fff" : "var(--cv-ink)" }}>
               Iniciar sessão
             </a>
@@ -99,8 +100,8 @@ export default function Navbar() {
                 perde-se ao lado do menu. */}
             <Link
               to="/comecar"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-85"
-              style={{ backgroundColor: "var(--cv-amarelo)", color: "var(--cv-amarelo-texto)", borderRadius: 100 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-[15px] xl:text-sm font-semibold transition-opacity hover:opacity-85"
+              style={{ backgroundColor: sobreVideo ? "#fff" : "var(--cv-acento)", color: sobreVideo ? "var(--cv-ink)" : "var(--cv-acento-texto)", borderRadius: 100 }}
             >
               Começar grátis
             </Link>
@@ -132,7 +133,7 @@ export default function Navbar() {
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               className="absolute inset-0"
-              style={{ background: "rgba(36,32,28,0.35)", touchAction: "none" }}
+              style={{ background: "rgba(32,33,36,0.4)", touchAction: "none" }}
               onClick={() => setMobileOpen(false)}
               onTouchEnd={(e) => { e.preventDefault(); setMobileOpen(false); }}
               aria-hidden="true"
@@ -174,7 +175,7 @@ export default function Navbar() {
                         className="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-base font-medium"
                         style={{
                           color: isActive ? "var(--cv-ink)" : "var(--cv-ink-2)",
-                          backgroundColor: isActive ? "rgba(36,32,28,0.05)" : "transparent",
+                          backgroundColor: isActive ? "var(--cv-cinza)" : "transparent",
                         }}>
                         {Icon && <Icon size={17} />}
                         {link.label}
@@ -196,7 +197,7 @@ export default function Navbar() {
                   to="/comecar"
                   onClick={() => setMobileOpen(false)}
                   className="w-full block text-center px-6 py-3.5 text-sm font-semibold"
-                  style={{ backgroundColor: "var(--cv-amarelo)", color: "var(--cv-amarelo-texto)", borderRadius: 100 }}
+                  style={{ backgroundColor: "var(--cv-acento)", color: "var(--cv-acento-texto)", borderRadius: 100 }}
                 >
                   Começar grátis
                 </Link>

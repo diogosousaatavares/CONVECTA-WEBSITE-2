@@ -85,8 +85,8 @@ export default function InstagramCarousel({ images }) {
                 opacity,
                 filter: isActive ? "blur(0px)" : "blur(1.5px)",
                 boxShadow: isActive
-                  ? "0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(254,233,109,0.2)"
-                  : "0 10px 30px rgba(0,0,0,0.3)",
+                  ? "0 24px 60px -20px rgba(32,33,36,0.5), 0 0 0 1px rgba(32,33,36,0.08)"
+                  : "0 10px 30px -10px rgba(32,33,36,0.3)",
               }}
             >
               <img
@@ -102,9 +102,9 @@ export default function InstagramCarousel({ images }) {
               {isActive && (
                 <div
                   className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300"
-                  style={{ backgroundColor: "rgba(36,32,28,0.55)" }}
+                  style={{ backgroundColor: "rgba(32,33,36,0.55)" }}
                 >
-                  <ArrowUpRight size={26} className="text-mustard" strokeWidth={2} />
+                  <ArrowUpRight size={26} className="text-white" strokeWidth={2} />
                 </div>
               )}
             </a>
@@ -118,9 +118,9 @@ export default function InstagramCarousel({ images }) {
           onClick={() => handleManualNav(prev)}
           aria-label="Post anterior"
           className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors"
-          style={{ borderColor: "rgba(255,255,255,0.2)" }}
+          style={{ borderColor: "var(--cv-linha)" }}
         >
-          <ChevronLeft size={18} className="text-white" />
+          <ChevronLeft size={18} className="text-ink" />
         </button>
 
         {/* Dots */}
@@ -134,7 +134,7 @@ export default function InstagramCarousel({ images }) {
               style={{
                 width: i === active ? "18px" : "6px",
                 height: "6px",
-                backgroundColor: i === active ? "#fee96d" : "rgba(255,255,255,0.25)",
+                backgroundColor: i === active ? "var(--cv-ink)" : "rgba(32,33,36,0.2)",
               }}
             />
           ))}
@@ -144,9 +144,9 @@ export default function InstagramCarousel({ images }) {
           onClick={() => handleManualNav(next)}
           aria-label="Próximo post"
           className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors"
-          style={{ borderColor: "rgba(255,255,255,0.2)" }}
+          style={{ borderColor: "var(--cv-linha)" }}
         >
-          <ChevronRight size={18} className="text-white" />
+          <ChevronRight size={18} className="text-ink" />
         </button>
       </div>
     </div>

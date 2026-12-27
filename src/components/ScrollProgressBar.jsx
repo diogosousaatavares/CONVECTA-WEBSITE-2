@@ -23,15 +23,14 @@ export default function ScrollProgressBar() {
   return (
     <div
       className="fixed top-0 left-0 right-0 z-[60] h-[3px]"
-      style={{ backgroundColor: "rgba(255,255,255,0.06)" }}
+      style={{ backgroundColor: "transparent" }}
       aria-hidden="true"
     >
       <div
         style={{
           width: `${progress}%`,
           height: "100%",
-          background: "linear-gradient(90deg, #fee96d, #fff3b0)",
-          boxShadow: "0 0 8px rgba(254,233,109,0.6)",
+          background: "var(--cv-ink)",
           transition: "width 0.1s linear",
         }}
       />

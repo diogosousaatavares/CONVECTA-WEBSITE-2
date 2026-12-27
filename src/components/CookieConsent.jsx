@@ -54,11 +54,11 @@ export default function CookieConsent() {
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
           border: "1px solid var(--cv-linha)",
-          boxShadow: "0 20px 60px -30px rgba(36,32,28,0.45)",
+          boxShadow: "0 20px 60px -30px rgba(32,33,36,0.45)",
         }}
       >
         <div className="flex items-start gap-3 flex-1">
-          <Cookie size={20} className="shrink-0 mt-0.5" style={{ color: "var(--cv-amarelo-texto)" }} />
+          <Cookie size={20} className="shrink-0 mt-0.5" style={{ color: "var(--cv-ink)" }} />
           <p className="text-xs sm:text-sm text-ink-2 leading-relaxed">
             Usamos o Google Analytics para perceber como o site é usado. Sem cookies de
             publicidade.{" "}
@@ -78,7 +78,7 @@ export default function CookieConsent() {
           <button
             onClick={accept}
             className="flex-1 sm:flex-none px-5 py-2.5 text-xs font-bold uppercase tracking-wide rounded-sm transition-transform hover:scale-105"
-            style={{ backgroundColor: "var(--cv-ink)", color: "#fff", borderRadius: 100 }}
+            style={{ backgroundColor: "var(--cv-acento)", color: "var(--cv-acento-texto)", borderRadius: 100 }}
           >
             Aceitar
           </button>

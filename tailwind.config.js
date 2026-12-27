@@ -5,9 +5,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        mustard: '#fee96d',
-        dark: '#24201C',
-        light: '#f5f5f5',
+        // A marca (dezembro de 2026). O amarelo não está aqui de propósito:
+        // vive só no símbolo do logótipo. Ver src/index.css.
+        ink: 'var(--cv-ink)',
+        cinza: 'var(--cv-cinza)',
+        light: 'var(--cv-ground)',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

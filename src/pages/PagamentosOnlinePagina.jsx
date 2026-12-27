@@ -15,11 +15,11 @@ import { migalhasLd, faqLd, SITE } from "@/lib/seo";
  * e o barbeiro a receber —, depois como funciona, o que o dono decide, o que
  * custa e as perguntas que ele faz na rua.
  *
- * A imagem de capa é provisória (v1): o Diogo vai fazer uma nova com os
- * ecrãs reais da app. Para a trocar, basta pôr o ficheiro novo em
- * public/pagamentos/ e mudar CAPA aqui.
+ * A capa já não está na página: é a imagem que aparece quando alguém partilha
+ * este link (v2, com a marca de dezembro de 2026). Para a trocar, põe-se o
+ * ficheiro novo em public/pagamentos/ e muda-se CAPA aqui.
  */
-const CAPA = "/pagamentos/pagamentos-online-capa-v1";
+const CAPA = "/pagamentos/pagamentos-online-capa-v2";
 // O tutorial: como ligar a conta Stripe (18/10/2026).
 const VIDEO_ID = "ViSip1m6-K0";
 
@@ -84,7 +84,7 @@ export default function PagamentosOnlinePagina() {
         titulo="Pagamentos online nas marcações — o cliente paga ao marcar"
         descricao="Com a Convecta o cliente paga a marcação no telemóvel — metade ou tudo, com cartão, Apple Pay, Google Pay ou MB WAY. O dinheiro vai direto para a tua conta. Menos faltas, zero comissões da Convecta."
         caminho="/pagamentos-online"
-        imagem={`${SITE.url}${CAPA}.jpg`}
+        imagem={`${SITE.url}${CAPA}.png`}
         ld={ld}
       />
 
@@ -106,7 +106,7 @@ export default function PagamentosOnlinePagina() {
 
       {/* 2. Como funciona — três passos, por esta ordem */}
       <section id="como-funciona" className="cv-wrap cv-sec pol-bloco">
-        <ScrollReveal><h2 className="cv-h2">Como funciona</h2></ScrollReveal>
+        <ScrollReveal><h2 className="cv-h2">Como <span className="cv-marca">funciona</span></h2></ScrollReveal>
         <ol className="pol-passos">
           {PASSOS.map((p, i) => (
             <ScrollReveal key={p.t} delay={0.06 * i}>
@@ -122,7 +122,7 @@ export default function PagamentosOnlinePagina() {
 
       {/* 3. Tu decides */}
       <section className="cv-wrap cv-sec pol-bloco">
-        <ScrollReveal><h2 className="cv-h2">Tu decides</h2></ScrollReveal>
+        <ScrollReveal><h2 className="cv-h2">Tu <span className="cv-marca">decides</span></h2></ScrollReveal>
         <ul className="pol-linhas">
           {DECIDES.map(([t, d]) => (
             <li key={t}><span className="pol-check"><Check size={14} strokeWidth={3} /></span><b>{t}</b><span>{d}</span></li>
@@ -132,7 +132,7 @@ export default function PagamentosOnlinePagina() {
 
       {/* 4. O que custa */}
       <section className="cv-wrap cv-sec pol-bloco">
-        <ScrollReveal><h2 className="cv-h2">O que custa</h2></ScrollReveal>
+        <ScrollReveal><h2 className="cv-h2">O que <span className="cv-marca">custa</span></h2></ScrollReveal>
         <div className="pol-custos">
           <div><span className="pol-grande">0 %</span><span>para a Convecta</span></div>
           <div><span className="pol-grande">1,5 % + 0,25 €</span><span>do Stripe, por pagamento</span></div>
@@ -143,7 +143,7 @@ export default function PagamentosOnlinePagina() {
 
       {/* 5. Perguntas */}
       <section className="cv-wrap cv-sec pol-bloco">
-        <ScrollReveal><h2 className="cv-h2">Perguntas que nos fazem</h2></ScrollReveal>
+        <ScrollReveal><h2 className="cv-h2">Perguntas <span className="cv-marca">que nos fazem</span></h2></ScrollReveal>
         <div className="pol-faq">
           {PERGUNTAS.map((p, i) => (
             <div key={p.q} className={`pol-faq-item${aberta === i ? " aberta" : ""}`}>
@@ -156,7 +156,7 @@ export default function PagamentosOnlinePagina() {
         </div>
       </section>
 
-      <CtaSection title="Acaba com as faltas. Começa hoje." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco" />
+      <CtaSection title="Acaba com as faltas. Começa hoje." italico="Começa hoje." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco" />
       <BarraComecarFixa />
     </div>
   );

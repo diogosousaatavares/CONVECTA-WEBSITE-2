@@ -129,7 +129,7 @@ export default function Faq() {
                 <details key={i} className="border-b border-linha group">
                   <summary className="text-left font-heading text-lg text-ink py-6 cursor-pointer list-none flex items-start justify-between gap-4 hover:text-ink-2">
                     <span>{faq.q}</span>
-                    <span className="text-[var(--cv-amarelo-texto)] group-open:rotate-180 transition-transform mt-1 shrink-0">↓</span>
+                    <span className="text-ink-3 group-open:rotate-180 transition-transform mt-1 shrink-0">↓</span>
                   </summary>
                   <p className="text-sm text-ink-2 leading-relaxed pb-6 m-0">{faq.a}</p>
                 </details>
@@ -142,6 +142,7 @@ export default function Faq() {
       {/* CTA */}
       <CtaSection
         title="A resposta mais rápida é criar a tua."
+        italico="é criar a tua."
         buttonText="Começar grátis"
         to="/comecar"
         secondaryText="ou fala connosco"

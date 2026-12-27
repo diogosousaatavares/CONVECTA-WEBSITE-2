@@ -81,15 +81,15 @@ export default function Footer() {
             <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "var(--cv-ink-3)" }}>Contacto</p>
             <div className="flex flex-col gap-3">
               <a href={`mailto:${SITE.email}`} className="text-sm hover:opacity-70 transition-colors flex items-center gap-2" style={{ color: "var(--cv-ink-2)" }}>
-                <Mail size={14} className="text-mustard" />
+                <Mail size={14} className="text-ink" />
                 {SITE.email}
               </a>
               <a href={`tel:${SITE.telefoneE164}`} className="text-sm hover:opacity-70 transition-colors flex items-center gap-2" style={{ color: "var(--cv-ink-2)" }}>
-                <Phone size={14} className="text-mustard" />
+                <Phone size={14} className="text-ink" />
                 {SITE.telefone}
               </a>
               <span className="text-sm flex items-start gap-2" style={{ color: "var(--cv-ink-2)" }}>
-                <MapPin size={14} className="text-mustard shrink-0 mt-0.5" />
+                <MapPin size={14} className="text-ink shrink-0 mt-0.5" />
                 <span>{SITE.morada.rua}<br />{SITE.morada.codigoPostal} {SITE.morada.cidade}</span>
               </span>
               <a
@@ -112,13 +112,13 @@ export default function Footer() {
             <br />{SITE.titular} · NIF {SITE.nif} · IVA: regime de isenção (art. 53.º do CIVA)
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="text-xs  hover:text-mustard transition-colors inline-flex items-center min-h-[44px] py-2">
+            <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="text-xs  hover:text-ink transition-colors inline-flex items-center min-h-[44px] py-2">
               Livro de Reclamações
             </a>
             <span style={{ color: "var(--cv-ink-3)" }}>·</span>
-            <Link to="/privacidade" className="text-xs  hover:text-mustard transition-colors inline-flex items-center min-h-[44px] py-2">Política de Privacidade</Link>
+            <Link to="/privacidade" className="text-xs  hover:text-ink transition-colors inline-flex items-center min-h-[44px] py-2">Política de Privacidade</Link>
             <span style={{ color: "var(--cv-ink-3)" }}>·</span>
-            <Link to="/termos" className="text-xs  hover:text-mustard transition-colors inline-flex items-center min-h-[44px] py-2">Termos e Condições</Link>
+            <Link to="/termos" className="text-xs  hover:text-ink transition-colors inline-flex items-center min-h-[44px] py-2">Termos e Condições</Link>
           </div>
         </div>
       </div>
@@ -129,7 +129,7 @@ export default function Footer() {
           className="font-heading whitespace-nowrap leading-none text-center"
           style={{
             fontSize: "clamp(5rem, 16vw, 14rem)",
-            color: "rgba(36,32,28,0.04)",
+            color: "rgba(32,33,36,0.045)",
             marginBottom: "clamp(-2rem, -4vw, -3rem)",
           }}
         >

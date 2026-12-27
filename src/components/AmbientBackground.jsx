@@ -1,12 +1,12 @@
 import React from "react";
 
 /*
- * O fundo — as manchas amarelas por trás de tudo.
+ * O fundo — as manchas de cinzento por trás de tudo.
  *
  * ── Porque é que isto passou a ser uma lista ─────────────────────────────
  *
  * Eram seis <div> escritos à mão, cada um com o seu gradiente copiado. Seis
- * cópias da mesma ideia são seis sítios onde mexer quando o amarelo muda.
+ * cópias da mesma ideia são seis sítios onde mexer quando a cor muda.
  * Agora é uma lista: a forma está num sítio só.
  *
  * ── E porque é que cada mancha ganhou uma classe ─────────────────────────
@@ -26,18 +26,21 @@ import React from "react";
  */
 
 const MANCHAS = [
-  { d: 900, top: "-250px", left: "-200px", a: 0.13, meio: 0.04, fim: "70%", anim: "auroraFloat1 10s ease-in-out infinite" },
-  { d: 600, top: "0vh", right: "-120px", a: 0.09, meio: 0.03, fim: "70%", anim: "auroraFloat2 12s ease-in-out infinite" },
-  { d: 1000, top: "25vh", left: "50%", transform: "translateX(-50%)", a: 0.07, fim: "60%", anim: "auroraFloat3 14s ease-in-out infinite" },
-  { d: 750, bottom: "-150px", right: "-130px", a: 0.11, meio: 0.03, fim: "70%", anim: "auroraFloat1 11s ease-in-out infinite 2s" },
-  { d: 550, bottom: "5vh", left: "-100px", a: 0.08, fim: "65%", anim: "auroraFloat2 13s ease-in-out infinite 4s" },
-  { d: 500, top: "55vh", left: "20%", a: 0.06, fim: "65%", anim: "auroraFloat4 16s ease-in-out infinite 6s" },
+  { d: 900, top: "-250px", left: "-200px", a: 0.065, meio: 0.025, fim: "70%", anim: "auroraFloat1 10s ease-in-out infinite" },
+  { d: 600, top: "0vh", right: "-120px", a: 0.05, meio: 0.018, fim: "70%", anim: "auroraFloat2 12s ease-in-out infinite" },
+  { d: 1000, top: "25vh", left: "50%", transform: "translateX(-50%)", a: 0.035, fim: "60%", anim: "auroraFloat3 14s ease-in-out infinite" },
+  { d: 750, bottom: "-150px", right: "-130px", a: 0.055, meio: 0.018, fim: "70%", anim: "auroraFloat1 11s ease-in-out infinite 2s" },
+  { d: 550, bottom: "5vh", left: "-100px", a: 0.04, fim: "65%", anim: "auroraFloat2 13s ease-in-out infinite 4s" },
+  { d: 500, top: "55vh", left: "20%", a: 0.03, fim: "65%", anim: "auroraFloat4 16s ease-in-out infinite 6s" },
 ];
+
+// Grafite muito diluído: no branco lê-se como o cinzento da marca, e como luz.
+const COR = "32,33,36";
 
 const gradiente = (m) =>
   m.meio
-    ? `radial-gradient(circle, rgba(254,233,109,${m.a}) 0%, rgba(254,233,109,${m.meio}) ${m.fim === "70%" ? "45%" : "50%"}, transparent ${m.fim})`
-    : `radial-gradient(circle, rgba(254,233,109,${m.a}) 0%, transparent ${m.fim})`;
+    ? `radial-gradient(circle, rgba(${COR},${m.a}) 0%, rgba(${COR},${m.meio}) ${m.fim === "70%" ? "45%" : "50%"}, rgba(${COR},0) ${m.fim})`
+    : `radial-gradient(circle, rgba(${COR},${m.a}) 0%, rgba(${COR},0) ${m.fim})`;
 
 export default function AmbientBackground() {
   return (

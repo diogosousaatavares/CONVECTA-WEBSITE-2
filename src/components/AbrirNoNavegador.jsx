@@ -43,18 +43,18 @@ export default function AbrirNoNavegador({ url }) {
   };
 
   return (
-    <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '28px 20px', background: 'var(--cv-fundo, #f6f4ef)', color: 'var(--cv-ink, #1a1714)', fontFamily: 'inherit' }}>
+    <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', padding: '28px 20px', background: 'var(--cv-ground)', color: 'var(--cv-ink)', fontFamily: 'inherit' }}>
       <div style={{ maxWidth: 420, width: '100%', display: 'grid', gap: 18, textAlign: 'center' }}>
         <div style={{ fontSize: 46 }}>🎉</div>
-        <h1 style={{ fontSize: 26, lineHeight: 1.2, margin: 0, fontWeight: 800 }}>Conta criada! Abre a tua aplicação no navegador</h1>
-        <p style={{ fontSize: 15.5, lineHeight: 1.55, margin: 0, color: 'var(--cv-ink-2, #4a4540)' }}>
+        <h1 style={{ fontSize: 28, lineHeight: 1.15, margin: 0, fontWeight: 400, letterSpacing: '-.045em' }}>Conta criada! Abre a tua aplicação <span className="cv-marca">no navegador</span></h1>
+        <p style={{ fontSize: 15.5, lineHeight: 1.55, margin: 0, color: 'var(--cv-ink-2)' }}>
           Dentro do Instagram a aplicação não fica guardada. No {ehIOS() ? 'Safari' : 'Chrome'} entras já com a tua conta e podes pô-la no ecrã do telemóvel.
         </p>
         <button type="button" onClick={abrir}
-          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '15px 22px', borderRadius: 100, border: 'none', fontSize: 16, fontWeight: 800, cursor: 'pointer', background: 'var(--cv-amarelo, #FEE96D)', color: 'var(--cv-amarelo-texto, #1a1714)', fontFamily: 'inherit' }}>
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '15px 22px', borderRadius: 100, border: 'none', fontSize: 16, fontWeight: 800, cursor: 'pointer', background: 'var(--cv-acento)', color: 'var(--cv-acento-texto)', fontFamily: 'inherit' }}>
           Abrir no {ehIOS() ? 'Safari' : 'navegador'} <ExternalLink size={18} />
         </button>
-        <div style={{ textAlign: 'left', fontSize: 14.5, lineHeight: 1.6, padding: '14px 16px', borderRadius: 14, background: 'var(--cv-card, #fff)', border: '1px solid var(--cv-linha, #e6e2d9)' }}>
+        <div style={{ textAlign: 'left', fontSize: 14.5, lineHeight: 1.6, padding: '14px 16px', borderRadius: 14, background: 'var(--cv-card)', border: '1px solid var(--cv-linha)' }}>
           <b>Se não abrir sozinho:</b>
           <ol style={{ margin: '6px 0 0', paddingLeft: 20 }}>
             <li>Toca nos <b>três pontos (⋯)</b> {ehIOS() ? 'em cima, à direita' : 'no canto de cima'}.</li>
@@ -62,7 +62,7 @@ export default function AbrirNoNavegador({ url }) {
           </ol>
         </div>
         <button type="button" onClick={copiar}
-          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '12px 18px', borderRadius: 100, border: '1.5px solid var(--cv-linha, #e6e2d9)', background: 'transparent', fontSize: 14.5, fontWeight: 700, cursor: 'pointer', color: 'inherit', fontFamily: 'inherit' }}>
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '12px 18px', borderRadius: 100, border: '1.5px solid var(--cv-linha)', background: 'transparent', fontSize: 14.5, fontWeight: 700, cursor: 'pointer', color: 'inherit', fontFamily: 'inherit' }}>
           {copiado ? <><Check size={16} /> Link copiado — cola no navegador</> : <><Copy size={16} /> Copiar o link</>}
         </button>
         {/* 02/11/2026: o link leva um código de uso único. */}

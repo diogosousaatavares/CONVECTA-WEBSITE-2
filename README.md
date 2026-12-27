@@ -29,7 +29,7 @@ cPanel (`mail.convecta.pt`).
 - `src/pages/` — Home, Booking (= Funcionalidades), BookingSection (= Como
   funciona), Precos, Faq, Contacto, Instagram, Privacidade, Termos.
 - `src/lib/contactos.js` — envio de contactos para o Supabase (`pedir_contacto`).
-- `public/` — imagens, ícones, `og-image.png`, `sitemap.xml`, `robots.txt`.
+- `public/` — imagens, ícones, `og-image-v2.png`, `sitemap.xml`, `robots.txt`.
 - `vercel.json` — redirecionamentos (`/demo`, `/painel`), regras de URL,
   cabeçalhos.
 

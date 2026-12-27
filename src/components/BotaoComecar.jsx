@@ -11,8 +11,8 @@ import { ArrowRight } from "lucide-react";
  *
  * Três coisas fazem-no destacar, e nenhuma delas é gritar:
  *
- *   1. É o único elemento amarelo cheio acima da dobra. A cor da marca usada
- *      uma vez só é um sinal; usada em cinco sítios é decoração.
+ *   1. É a única peça cheia, em grafite, num ecrã branco e cinzento (por cima
+ *      do vídeo do topo é ao contrário: branca). O amarelo fica no símbolo.
  *   2. Tem um brilho que respira devagar. Movimento lento na periferia da
  *      visão puxa o olho sem incomodar — ao contrário de um piscar, que o
  *      cérebro aprende a ignorar em segundos.
@@ -25,8 +25,8 @@ import { ArrowRight } from "lucide-react";
 
 const CSS = `
 @keyframes cvRespira {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(254,233,109,.45), 0 10px 30px -12px rgba(254,233,109,.55); }
-  50%      { box-shadow: 0 0 0 14px rgba(254,233,109,0), 0 16px 40px -12px rgba(254,233,109,.75); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(32,33,36,.18), 0 10px 26px -14px rgba(32,33,36,.5); }
+  50%      { box-shadow: 0 0 0 12px rgba(32,33,36,0), 0 16px 34px -14px rgba(32,33,36,.62); }
 }
 @keyframes cvReflexo {
   0%   { transform: translateX(-130%) skewX(-18deg); }
@@ -37,24 +37,24 @@ const CSS = `
   position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; gap: 10px;
   padding: 16px 30px; border-radius: 100px;
-  font-size: 1rem; font-weight: 700; letter-spacing: -0.01em;
+  font-size: 1rem; font-weight: 700; letter-spacing: -0.02em;
   text-decoration: none; border: 0; cursor: pointer; font-family: inherit;
-  background: var(--cv-amarelo); color: var(--cv-amarelo-texto);
+  background: var(--cv-acento); color: var(--cv-acento-texto);
   animation: cvRespira 2.8s ease-in-out infinite;
-  transition: transform .18s ease, filter .18s ease;
+  transition: transform .18s ease, background .18s ease;
 }
 .cv-comecar::after {
   content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1;
-  width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+  width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
   animation: cvReflexo 4.2s ease-in-out infinite;
 }
-.cv-comecar:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.cv-comecar:hover { transform: translateY(-2px); background: var(--cv-acento-2); }
 .cv-comecar:active { transform: translateY(0); }
 .cv-comecar:focus-visible { outline: 3px solid var(--cv-ink); outline-offset: 3px; }
 .cv-comecar-grande { padding: 19px 36px; font-size: 1.06rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cv-comecar { animation: none; box-shadow: 0 10px 30px -12px rgba(254,233,109,.6); }
+  .cv-comecar { animation: none; box-shadow: 0 10px 26px -14px rgba(32,33,36,.5); }
   .cv-comecar::after { animation: none; display: none; }
   .cv-comecar:hover { transform: none; }
 }

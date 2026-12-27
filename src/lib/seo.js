@@ -30,10 +30,12 @@ export const SITE = {
   morada: { rua: "Rua 31 de Janeiro, 454", codigoPostal: "4445-006", cidade: "Alfena", pais: "PT" },
   instagram: "https://www.instagram.com/convecta.pt",
   instagramHandle: "@convecta.pt",
-  imagem: "https://convecta.pt/og-image.png",
+  // A imagem que aparece quando alguém partilha um link. Nome novo quando muda:
+  // o WhatsApp e o Facebook guardam a antiga pelo endereço.
+  imagem: "https://convecta.pt/og-image-v2.png",
   imagemLargura: 1200,
   imagemAltura: 630,
-  logo: "https://convecta.pt/brand/convecta-logo.png",
+  logo: "https://convecta.pt/brand/convecta-marca.png",
   // Onde vive a app (nao e este site). Os clientes de cada barbearia entram
   // em <barbearia>.marcacoes.app.
   //
@@ -230,7 +232,7 @@ export function organizacaoLd() {
     name: SITE.nome,
     alternateName: SITE.produto,
     url: SITE.url,
-    logo: { "@type": "ImageObject", url: SITE.logo, width: 641, height: 240 },
+    logo: { "@type": "ImageObject", url: SITE.logo, width: 1214, height: 200 },
     image: SITE.imagem,
     description: SITE.descricao,
     email: SITE.email,

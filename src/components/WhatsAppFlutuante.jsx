@@ -29,7 +29,7 @@ export default function WhatsAppFlutuante() {
           position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
           z-index: 60; display: inline-flex; align-items: center; gap: 8px;
           padding: 10px 14px 10px 10px; border-radius: 999px;
-          background: #fff; color: #111; text-decoration: none;
+          background: #fff; color: var(--cv-ink); text-decoration: none;
           font-size: 13px; font-weight: 700; font-family: inherit;
           border: 1px solid var(--cv-linha);
           box-shadow: 0 10px 30px -10px rgba(0,0,0,.35);

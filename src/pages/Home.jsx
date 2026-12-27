@@ -114,7 +114,7 @@ export default function Home() {
       <section className="cv-wrap cv-sec">
         <ScrollReveal>
           <p className="cv-olho">Perguntas</p>
-          <h2 className="cv-h2">O que nos perguntam antes de começar.</h2>
+          <h2 className="cv-h2">O que nos perguntam <span className="cv-marca">antes de começar.</span></h2>
         </ScrollReveal>
         <div style={{ marginTop: 40, maxWidth: 720 }}>
           {PERGUNTAS.map(p => <Pergunta key={p.q} {...p} />)}
@@ -127,6 +127,7 @@ export default function Home() {
       {/* ── 8. Último apelo ─────────────────────────────────────── */}
       <CtaSection
         title="Pronto para deixar os teus clientes marcarem sozinhos?"
+        italico="marcarem sozinhos?"
         buttonText="Começar grátis"
         to="/comecar"
         secondaryText="ou manda-nos uma mensagem no WhatsApp"

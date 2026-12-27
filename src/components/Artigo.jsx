@@ -4,6 +4,7 @@ import { ArrowRight, Minus } from "lucide-react";
 import Seo from "@/components/Seo";
 import CtaSection from "@/components/CtaSection";
 import BotaoComecar from "@/components/BotaoComecar";
+import Marca from "@/components/Marca";
 import BarraComecarFixa from "@/components/BarraComecarFixa";
 import { SITE, migalhasLd, faqLd, softwareLd } from "@/lib/seo";
 
@@ -66,7 +67,7 @@ function Bloco({ b }) {
         <ul className="mb-6 space-y-2.5">
           {b.itens.map((t, i) => (
             <li key={i} className="flex items-start gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[var(--cv-amarelo)] shrink-0" style={{ boxShadow: "0 0 0 3px rgba(254,233,109,0.25)" }} />
+              <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-ink shrink-0" style={{ boxShadow: "0 0 0 3px var(--cv-cinza)" }} />
               <span><Rico texto={t} /></span>
             </li>
           ))}
@@ -112,7 +113,7 @@ function Bloco({ b }) {
       );
     case "citar":
       return (
-        <blockquote className="my-8 pl-5 border-l-2 border-[var(--cv-amarelo)] text-ink text-lg lg:text-xl font-heading leading-snug">
+        <blockquote className="my-8 pl-5 border-l-2 border-ink text-ink text-lg lg:text-xl font-heading leading-snug">
           <Rico texto={b.texto} />
         </blockquote>
       );
@@ -123,7 +124,7 @@ function Bloco({ b }) {
             <details key={p.q} className="p-4 rounded-xl bg-light border border-linha group">
               <summary className="text-ink font-bold text-sm flex items-center justify-between gap-4 cursor-pointer list-none">
                 <span>{p.q}</span>
-                <span className="text-[var(--cv-amarelo-texto)] group-open:rotate-180 transition-transform">↓</span>
+                <span className="text-ink-3 group-open:rotate-180 transition-transform">↓</span>
               </summary>
               <p className="text-ink-2 text-sm mt-3 leading-relaxed"><Rico texto={p.a} /></p>
             </details>
@@ -164,7 +165,7 @@ function Bloco({ b }) {
 }
 
 export default function Artigo({ pagina }) {
-  const { caminho, titulo, tituloSeo, descricao, olho, lead, atualizado, publicado, migalhas = [], blocos = [], faq, autor, tipo = "pagina", software = false, fecho } = pagina;
+  const { caminho, titulo, italico, tituloSeo, descricao, olho, lead, atualizado, publicado, migalhas = [], blocos = [], faq, autor, tipo = "pagina", software = false, fecho } = pagina;
   const migalhasCompletas = [{ nome: "Início", caminho: "/" }, ...migalhas, { nome: titulo, caminho }];
   const ld = [migalhasLd(migalhasCompletas)];
   if (software) ld.push(softwareLd());
@@ -203,7 +204,7 @@ export default function Artigo({ pagina }) {
           ))}
         </nav>
         {olho && <p className="cv-olho">{olho}</p>}
-        <h1 className="cv-h1" style={{ maxWidth: "20ch" }}>{titulo}</h1>
+        <h1 className="cv-h1" style={{ maxWidth: "20ch" }}><Marca texto={titulo} italico={italico} /></h1>
         {lead && <p className="cv-texto" style={{ margin: "22px 0 0", maxWidth: "62ch", fontSize: "1.1rem" }}><Rico texto={lead} /></p>}
         {(atualizado || autor) && (
           <p className="text-xs text-ink-3 mt-6">
@@ -221,7 +222,7 @@ export default function Artigo({ pagina }) {
         </div>
       </article>
 
-      <CtaSection title={fecho?.titulo || "Marcações online para o teu negócio. Sem comissões, sem cartão para começar."} buttonText={fecho?.botao || "Começar grátis"} to="/comecar" secondaryText="ou fala connosco" secondaryWhatsApp />
+      <CtaSection title={fecho?.titulo || "Marcações online para o teu negócio. Sem comissões, sem cartão para começar."} italico={fecho ? fecho.italico : "Sem comissões, sem cartão para começar."} buttonText={fecho?.botao || "Começar grátis"} to="/comecar" secondaryText="ou fala connosco" secondaryWhatsApp />
       <BarraComecarFixa />
     </div>
   );

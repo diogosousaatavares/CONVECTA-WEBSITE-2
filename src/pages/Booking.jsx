@@ -161,8 +161,8 @@ const GARANTIAS = [
 
 function Cartao({ icon: Icon, titulo, texto }) {
   return (
-    <article className="h-full p-6 lg:p-7 rounded-2xl bg-card border border-linha hover:border-[var(--cv-amarelo)]/40 transition-colors duration-300">
-      <div className="w-11 h-11 rounded-xl bg-[var(--cv-amarelo)]/10 text-[var(--cv-amarelo-texto)] flex items-center justify-center mb-4 border border-[var(--cv-amarelo)]/20">
+    <article className="h-full p-6 lg:p-7 rounded-2xl bg-card border border-linha hover:border-ink transition-colors duration-300">
+      <div className="w-11 h-11 rounded-xl bg-cinza text-ink flex items-center justify-center mb-4">
         <Icon size={20} />
       </div>
       <h3 className="font-heading text-xl text-ink mb-2 leading-snug">{titulo}</h3>
@@ -178,7 +178,7 @@ export default function Funcionalidades() {
   ];
 
   return (
-    <main id="main-content" style={{ backgroundColor: "var(--cv-ground)" }} className="booking-page text-ink min-h-screen overflow-hidden selection:bg-[var(--cv-amarelo)]">
+    <main id="main-content" style={{ backgroundColor: "var(--cv-ground)" }} className="booking-page text-ink min-h-screen overflow-hidden">
       <Seo
         titulo="Funcionalidades da app de marcações online para barbearias, salões e estética"
         descricao="Tudo o que a Convecta Booking faz: marcações online 24/7 pelo site do teu negócio, agenda por profissional com notificações, confirmação automática, cartão de fidelidade digital, checkout, caixa, comissões, stock, relatórios e Excel para o contabilista."
@@ -188,7 +188,7 @@ export default function Funcionalidades() {
 
       {/* HERO */}
       <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 px-6 lg:px-12 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[var(--cv-amarelo)]/10 blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-cinza blur-[140px] pointer-events-none rounded-full" />
         <div className="max-w-7xl mx-auto relative z-10">
           <nav aria-label="Caminho" className="text-xs text-ink-3 mb-6 text-center">
             <Link to="/" className="hover:text-ink-2 transition-colors">Início</Link>
@@ -196,9 +196,9 @@ export default function Funcionalidades() {
             <span className="text-ink-2">Funcionalidades</span>
           </nav>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl mx-auto text-center">
-            <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">Convecta Booking · Funcionalidades</p>
+            <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">Convecta Booking · Funcionalidades</p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-ink mb-6 leading-tight">
-              A app de marcações online para barbearias, salões e estética, por dentro.
+              A app de marcações online para barbearias, salões e estética, <span className="cv-marca">por dentro.</span>
             </h1>
             <p className="text-ink-2 text-base sm:text-lg leading-relaxed mb-4 max-w-2xl mx-auto font-light">
               A Convecta Booking tem duas partes: o site onde os teus clientes marcam e o painel onde tu geres o teu negócio — agenda, clientes, caixa, comissões, stock, cartão de fidelidade e relatórios. Esta página diz o que existe e funciona hoje.
@@ -208,7 +208,7 @@ export default function Funcionalidades() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <BotaoComecar grande>Começar grátis</BotaoComecar>
-              <Link to="/precos" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold uppercase tracking-wide rounded-sm bg-card text-ink hover:bg-[#F2EFEA] border border-linha transition-all" style={{ borderRadius: 100 }}>Ver os planos</Link>
+              <Link to="/precos" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold uppercase tracking-wide rounded-sm bg-card text-ink hover:bg-cinza border border-linha transition-all" style={{ borderRadius: 100 }}>Ver os planos</Link>
             </div>
           </motion.div>
         </div>
@@ -219,8 +219,8 @@ export default function Funcionalidades() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {GARANTIAS.map((g, i) => (
             <ScrollReveal key={g.titulo} delay={i * 0.06} variant="fadeInUp">
-              <div className="h-full p-5 rounded-xl bg-card border border-[var(--cv-amarelo)]/20">
-                <div className="flex items-center gap-2 text-[var(--cv-amarelo-texto)] font-bold text-sm mb-1">
+              <div className="h-full p-5 rounded-xl bg-card border border-linha">
+                <div className="flex items-center gap-2 text-ink font-bold text-sm mb-1">
                   <g.icon size={18} /> <span>{g.titulo}</span>
                 </div>
                 <p className="text-ink-2 text-xs leading-relaxed">{g.texto}</p>
@@ -235,8 +235,8 @@ export default function Funcionalidades() {
         <div className="max-w-6xl mx-auto relative z-10">
           <ScrollReveal>
             <div className="max-w-3xl mb-10 lg:mb-14">
-              <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">1 · O site de marcações dos teus clientes</p>
-              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Agendamento online que o teu cliente faz sozinho.</h2>
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">1 · O site de marcações dos teus clientes</p>
+              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Agendamento online <span className="cv-marca">que o teu cliente faz sozinho.</span></h2>
               <p className="text-ink-2 text-base lg:text-lg leading-relaxed">
                 Nada de mensagens no WhatsApp a perguntar "tens hora?". O cliente vê as horas livres e marca. Tu sabes no segundo seguinte.
               </p>
@@ -257,8 +257,8 @@ export default function Funcionalidades() {
         <div className="max-w-6xl mx-auto relative z-10">
           <ScrollReveal>
             <div className="max-w-3xl mb-10 lg:mb-14">
-              <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">2 · O painel de gestão do teu negócio</p>
-              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Software de gestão que cabe no telemóvel.</h2>
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">2 · O painel de gestão do teu negócio</p>
+              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Software de gestão <span className="cv-marca">que cabe no telemóvel.</span></h2>
               <p className="text-ink-2 text-base lg:text-lg leading-relaxed">
                 Abre no browser do telemóvel, do tablet ou do computador ao balcão. Tudo o que está abaixo grava na base de dados e aparece em todos os dispositivos.
               </p>
@@ -269,7 +269,7 @@ export default function Funcionalidades() {
               <ScrollReveal key={g.titulo} delay={i * 0.05} variant="fadeInUp">
                 <article className="h-full p-6 lg:p-7 rounded-2xl bg-card border border-linha">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--cv-amarelo)]/10 text-[var(--cv-amarelo-texto)] flex items-center justify-center border border-[var(--cv-amarelo)]/20">
+                    <div className="w-10 h-10 rounded-xl bg-cinza text-ink flex items-center justify-center shrink-0">
                       <g.icon size={18} />
                     </div>
                     <h3 className="font-heading text-2xl text-ink">{g.titulo}</h3>
@@ -277,7 +277,7 @@ export default function Funcionalidades() {
                   <ul className="space-y-2.5">
                     {g.itens.map((it) => (
                       <li key={it} className="flex items-start gap-3 text-sm text-ink-2 leading-relaxed">
-                        <CheckCircle2 size={16} className="text-[var(--cv-amarelo-texto)] shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className="text-ink shrink-0 mt-0.5" />
                         <span>{it}</span>
                       </li>
                     ))}
@@ -294,7 +294,7 @@ export default function Funcionalidades() {
         <div className="max-w-3xl mx-auto">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">3 · Na prática</p>
-            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-8 leading-tight">O que muda num negócio com marcações online</h2>
+            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-8 leading-tight">O que muda num negócio <span className="cv-marca">com marcações online</span></h2>
             <div className="space-y-5 text-ink-2 text-base leading-relaxed">
               <p>
                 <strong className="text-ink">Marcações online</strong> quer dizer que a agenda deixa de viver no teu telemóvel e nas conversas do WhatsApp. Passa a viver num sítio onde o cliente marca sozinho, a qualquer hora, e onde tu só tens de confirmar — ou nem isso, se ligares a confirmação automática. Cada marcação chega com nome, serviço e hora, e o teu telemóvel avisa-te.
@@ -310,9 +310,9 @@ export default function Funcionalidades() {
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <Link to="/precos" className="inline-flex items-center gap-1.5 font-bold text-ink border-b-2 border-[var(--cv-amarelo)] py-1">Ver o preço <ArrowRight size={14} /></Link>
-              <Link to="/como-funciona" className="inline-flex items-center gap-1.5 font-bold text-ink border-b-2 border-[var(--cv-amarelo)] py-1">Como funciona, passo a passo <ArrowRight size={14} /></Link>
-              <Link to="/faq" className="inline-flex items-center gap-1.5 font-bold text-ink border-b-2 border-[var(--cv-amarelo)] py-1">Perguntas frequentes <ArrowRight size={14} /></Link>
+              <Link to="/precos" className="inline-flex items-center gap-1.5 font-bold text-ink border-b border-ink py-1">Ver o preço <ArrowRight size={14} /></Link>
+              <Link to="/como-funciona" className="inline-flex items-center gap-1.5 font-bold text-ink border-b border-ink py-1">Como funciona, passo a passo <ArrowRight size={14} /></Link>
+              <Link to="/faq" className="inline-flex items-center gap-1.5 font-bold text-ink border-b border-ink py-1">Perguntas frequentes <ArrowRight size={14} /></Link>
             </div>
           </ScrollReveal>
         </div>
@@ -323,8 +323,8 @@ export default function Funcionalidades() {
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
             <div className="max-w-3xl mb-10">
-              <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">4 · Para não haver surpresas</p>
-              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">O que a Convecta ainda não faz.</h2>
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">4 · Para não haver surpresas</p>
+              <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">O que a Convecta <span className="cv-marca">ainda não faz.</span></h2>
               <p className="text-ink-2 text-base lg:text-lg leading-relaxed">
                 Preferimos que saibas antes de assinar do que descobrires depois. Isto é o que nos perguntam e ainda não temos.
               </p>
@@ -350,7 +350,7 @@ export default function Funcionalidades() {
       <section className="relative py-24 lg:py-32 px-6 lg:px-12 border-t border-linha overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <ScrollReveal>
-            <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-4">Cinco minutos chegam</p>
+            <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">Cinco minutos chegam</p>
             <h2 className="font-heading text-3xl sm:text-5xl lg:text-6xl text-ink mb-6 leading-tight">
               Vê tudo isto a funcionar,<br />com as tuas <span className="cv-marca">próprias mãos.</span>
             </h2>
@@ -359,7 +359,7 @@ export default function Funcionalidades() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <BotaoComecar grande>Começar grátis</BotaoComecar>
-              <Link to="/precos" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-bold uppercase tracking-wide rounded-sm bg-card text-ink hover:bg-[#F2EFEA] border border-linha transition-all duration-200">
+              <Link to="/precos" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-bold uppercase tracking-wide rounded-sm bg-card text-ink hover:bg-cinza border border-linha transition-all duration-200">
                 <span>Pedir o meu preço</span>
               </Link>
             </div>

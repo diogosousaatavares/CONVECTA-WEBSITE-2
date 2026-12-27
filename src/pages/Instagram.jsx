@@ -44,9 +44,9 @@ export default function Instagram() {
               <div className="flex justify-center md:justify-start mb-5">
                 <div
                   className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden shrink-0"
-                  style={{ border: "2px solid rgba(254,233,109,0.4)" }}
+                  style={{ border: "1px solid var(--cv-linha)" }}
                 >
-                  <img src="/brand/convecta-avatar.jpg" alt="Convecta — software de marcações online para barbearias, salões e estética" width="200" height="200" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  <img src="/apple-touch-icon.png" alt="Convecta — software de marcações online para barbearias, salões e estética" width="180" height="180" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
               </div>
               <a
@@ -54,7 +54,7 @@ export default function Instagram() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-lg font-medium mb-4 transition-colors hover:opacity-80"
-                style={{ color: "var(--cv-amarelo-texto)" }}
+                style={{ color: "var(--cv-ink)" }}
               >
                 <InstagramIcon size={18} />
                 {SITE.instagramHandle}
@@ -104,6 +104,7 @@ export default function Instagram() {
       {/* CTA */}
       <CtaSection
         title="Vê a Convecta a funcionar, não só em fotografias."
+        italico="não só em fotografias."
         buttonText="Começar grátis"
         to="/comecar"
         secondaryText="ou fala connosco"

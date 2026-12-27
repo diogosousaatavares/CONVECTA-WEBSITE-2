@@ -52,8 +52,8 @@ export function VideoApps() {
           <div style={{ margin: "56px 0 48px" }}>
             {/* Heading */}
             <div style={{ textAlign: "center", marginBottom: 24 }}>
-              <p style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontStyle: "italic", fontSize: "clamp(1.2rem, 3vw, 2rem)", color: "var(--cv-ink-1)", lineHeight: 1.25, margin: "0 0 8px" }}>
-                Duas apps. Um só sistema.
+              <p className="cv-h2" style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)", maxWidth: "none", margin: "0 0 8px" }}>
+                Duas apps. <span className="cv-marca">Um só sistema.</span>
               </p>
               <p style={{ fontSize: "0.85rem", color: "var(--cv-ink-3)", margin: 0 }}>
                 Tu geres. O teu cliente marca.
@@ -72,18 +72,18 @@ export function VideoApps() {
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 10,
                   padding: "11px 24px", borderRadius: 8,
-                  background: "linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)",
-                  color: "#fff", fontWeight: 700, fontSize: "0.88rem",
-                  textDecoration: "none", boxShadow: "0 4px 20px rgba(188,24,136,0.25)",
+                  background: "var(--cv-card)", border: "1px solid var(--cv-linha)",
+                  color: "var(--cv-ink)", fontWeight: 700, fontSize: "0.88rem",
+                  textDecoration: "none", boxShadow: "0 10px 26px -18px rgba(32,33,36,0.4)",
                   transition: "transform 0.2s, box-shadow 0.2s",
                 }}
                 onMouseEnter={e => { e.currentTarget.style.transform="scale(1.03)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform="scale(1)"; }}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                   <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="0.5" fill="#fff" stroke="none"/>
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
                 </svg>
                 Seguir @convecta.pt no Instagram
               </a>
@@ -115,7 +115,7 @@ function VideoComSom() {
     borderRadius: 16,
     overflow: "hidden",
     border: "1px solid var(--cv-linha)",
-    boxShadow: "0 12px 48px rgba(0,0,0,0.1)",
+    boxShadow: "0 24px 60px -34px rgba(32,33,36,0.45)",
     aspectRatio: "16/9",
     background: "#000",
   };
@@ -150,10 +150,10 @@ function VideoComSom() {
       <span style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.28)" }} />
       <span style={{
         position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
-        width: 76, height: 76, borderRadius: "50%", background: "var(--cv-amarelo, #F5D142)",
+        width: 76, height: 76, borderRadius: "50%", background: "#fff",
         display: "grid", placeItems: "center", boxShadow: "0 8px 30px rgba(0,0,0,0.45)",
       }}>
-        <Play size={30} fill="#111" stroke="#111" style={{ marginLeft: 4 }} />
+        <Play size={30} fill="#202124" stroke="#202124" style={{ marginLeft: 4 }} />
       </span>
       <span style={{
         position: "absolute", left: 14, bottom: 14, padding: "6px 12px", borderRadius: 999,

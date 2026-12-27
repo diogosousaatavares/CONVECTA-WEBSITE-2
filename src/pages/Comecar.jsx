@@ -40,8 +40,8 @@ const euros = n => Number(n).toFixed(2).replace('.', ',') + ' €';
 const cartaoExtra = on => ({
   display: 'flex', gap: 12, alignItems: 'flex-start', width: '100%', textAlign: 'left',
   padding: 16, borderRadius: 14, font: 'inherit', color: 'var(--cv-ink)', cursor: 'pointer',
-  border: `1.5px solid ${on ? 'var(--cv-amarelo)' : 'var(--cv-linha)'}`,
-  background: on ? 'rgba(254,233,109,.18)' : 'var(--cv-card)',
+  border: `1.5px solid ${on ? 'var(--cv-acento)' : 'var(--cv-linha)'}`,
+  background: on ? 'var(--cv-ground)' : 'var(--cv-card)',
 });
 const caixinha = on => ({
   width: 22, height: 22, borderRadius: 6, flexShrink: 0, marginTop: 1, display: 'grid', placeItems: 'center',
@@ -137,7 +137,7 @@ function Botao({ children, ...props }) {
       style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         padding: '13px 22px', borderRadius: 100, fontSize: 15, fontWeight: 700,
-        background: 'var(--cv-amarelo)', color: 'var(--cv-amarelo-texto)',
+        background: 'var(--cv-acento)', color: 'var(--cv-acento-texto)',
         border: 'none', cursor: props.disabled ? 'default' : 'pointer',
         opacity: props.disabled ? .55 : 1, fontFamily: 'inherit',
         ...(props.style || {}),
@@ -435,12 +435,12 @@ export default function Comecar() {
           <div style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             width: 56, height: 56, borderRadius: '50%',
-            background: 'var(--cv-amarelo)', marginBottom: 24,
+            background: 'var(--cv-acento)', marginBottom: 24,
           }}>
-            <Mail size={26} style={{ color: 'var(--cv-amarelo-texto)' }} />
+            <Mail size={26} style={{ color: 'var(--cv-acento-texto)' }} />
           </div>
-          <h1 style={{ fontSize: 30, lineHeight: 1.2, margin: '0 0 14px' }}>
-            Recebemos o teu registo
+          <h1 style={{ fontSize: 32, lineHeight: 1.15, letterSpacing: '-.05em', wordSpacing: '.07em', margin: '0 0 14px' }}>
+            Recebemos <span className="cv-marca">o teu registo</span>
           </h1>
           {/* 05/12/2026: a confirmação de email está desligada — NÃO sai email nenhum.
               Este ecrã só aparece quando o email já tinha conta. Antes dizia
@@ -478,7 +478,7 @@ export default function Comecar() {
   // ── Formulário (15/10/2026, à Fresha: um ecrã, uma pergunta) ──────────
   const TOTAL = 5;
   const sobre = { fontSize: 13, fontWeight: 600, color: 'var(--cv-ink-3)', margin: '0 0 6px' };
-  const titulo = { fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1.15, margin: '0 0 8px', fontWeight: 700, letterSpacing: '-.01em' };
+  const titulo = { fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1.15, margin: '0 0 8px', fontWeight: 400, letterSpacing: '-.05em', wordSpacing: '.07em' };
   const sub = { fontSize: 15, color: 'var(--cv-ink-2)', margin: '0 0 24px', lineHeight: 1.5 };
   const linhaOpcao = on => ({
     display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', textAlign: 'left',
@@ -520,7 +520,7 @@ export default function Comecar() {
 
           {passo === 1 && (
             <section>
-              <h1 style={titulo}>Qual é o nome do teu negócio?</h1>
+              <h1 style={titulo}>Qual é o nome <span className="cv-marca">do teu negócio?</span></h1>
               <p style={sub}>É o nome que os teus clientes vão ver.</p>
               <input style={{ ...campo, fontSize: 18, padding: '16px' }} value={barbearia.nome} autoFocus
                 placeholder={{ cabeleireiro: 'Salão Bela', unhas: 'Nails by Ana', estetica: 'Espaço Pele' }[tipos[0]] || 'RC Cuts'}
@@ -544,7 +544,7 @@ export default function Comecar() {
 
           {passo === 2 && (
             <section>
-              <h1 style={titulo}>Que tipo de negócio é?</h1>
+              <h1 style={titulo}>Que tipo <span className="cv-marca">de negócio é?</span></h1>
               <p style={sub}>Tens dois no mesmo espaço? Escolhe os dois.</p>
               <div className="cm-grelha">
                 {TIPOS_NEGOCIO.filter(t => t.v !== 'misto').map(t => {
@@ -565,7 +565,7 @@ export default function Comecar() {
 
           {passo === 3 && (
             <section>
-              <h1 style={titulo}>Quantas pessoas trabalham {misto ? 'no espaço' : 'contigo'}?</h1>
+              <h1 style={titulo}>Quantas pessoas trabalham <span className="cv-marca">{misto ? 'no espaço' : 'contigo'}?</span></h1>
               <p style={sub}>Contando contigo.</p>
               <div style={{ display: 'grid', gap: 10 }}>
                 {EQUIPA.map(o => (
@@ -579,7 +579,7 @@ export default function Comecar() {
 
           {passo === 4 && (
             <section>
-              <h1 style={titulo}>Cria a tua conta</h1>
+              <h1 style={titulo}>Cria <span className="cv-marca">a tua conta</span></h1>
               <p style={sub}>É com isto que entras no painel.</p>
               <div style={{ display: 'grid', gap: 14 }}>
                 <input style={campo} value={conta.nome} placeholder="O teu nome" autoComplete="name" onChange={e => c('nome', e.target.value)} />
@@ -593,7 +593,7 @@ export default function Comecar() {
           {passo === 5 && (
             <section>
               {/* 01/11/2026 (Diogo): sem «O teu plano» aqui — o preço fala-se no fim. */}
-              <h1 style={titulo}>Está quase.</h1>
+              <h1 style={titulo}>Está <span className="cv-marca">quase.</span></h1>
               <p style={sub}>Vamos redirecionar-te agora para a tua aplicação de gestão de marcações. Lá tens um vídeo curto que te mostra tudo, passo a passo.</p>
               <div className="cm-plano" style={{ display: 'grid', gap: 8 }}>
                 <strong style={{ fontSize: 17 }}>{slug || 'o-teu-negocio'}.marcacoes.app</strong>
@@ -602,7 +602,7 @@ export default function Comecar() {
 
               <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer', marginTop: 20, fontSize: 14, lineHeight: 1.5, color: 'var(--cv-ink-2)' }}>
                 <input type="checkbox" checked={aceita} onChange={e => { setAceita(e.target.checked); setErro(''); }}
-                  style={{ width: 20, height: 20, marginTop: 1, flexShrink: 0, accentColor: '#1a1714' }} />
+                  style={{ width: 20, height: 20, marginTop: 1, flexShrink: 0, accentColor: '#202124' }} />
                 <span>
                   Aceito os <Link to="/termos" target="_blank">Termos</Link>, a{' '}
                   <Link to="/privacidade" target="_blank">Privacidade</Link> e o{' '}

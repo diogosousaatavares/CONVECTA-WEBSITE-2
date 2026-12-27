@@ -29,8 +29,8 @@ function EsperaDaPagina() {
         role="status"
         style={{
           width: 30, height: 30, borderRadius: "50%",
-          border: "3px solid rgba(36,32,28,0.12)",
-          borderTopColor: "var(--cv-amarelo, #fee96d)",
+          border: "3px solid var(--cv-cinza)",
+          borderTopColor: "var(--cv-ink)",
           animation: "spin 0.8s linear infinite",
         }}
       />

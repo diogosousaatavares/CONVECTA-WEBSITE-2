@@ -18,6 +18,7 @@ const artigo = (o) => ({ ...o, tipo: "artigo", autor: AUTOR, atualizado: ATUALIZ
 export const MELHORES = artigo({
   caminho: "/blog/melhores-softwares-marcacoes-barbearias-portugal",
   titulo: "Melhores softwares de marcações para barbearias em Portugal (2026)",
+  italico: "em Portugal (2026)",
   tituloSeo: "Melhores softwares de marcações para barbearias em Portugal (2026) — lista honesta",
   descricao: "Os softwares de marcações e gestão que uma barbearia em Portugal encontra em 2026 — Fresha, Treatwell, Booksy, BUK, Noona, EasyWeek, Zappy, Agendable e Convecta — na mesma grelha: modelo, preço, comissões, lembretes, o que fazem melhor. Verificado a 24 set 2026.",
   olho: "Comparação",
@@ -66,6 +67,7 @@ export const MELHORES = artigo({
 export const MARKETPLACE = artigo({
   caminho: "/blog/marketplace-ou-agenda-propria",
   titulo: "Marketplace ou agenda própria: o que muda para uma barbearia",
+  italico: "o que muda para uma barbearia",
   tituloSeo: "Marketplace ou agenda própria para a barbearia — as contas com números reais",
   descricao: "Fresha, Treatwell e Booksy trazem clientes e cobram por eles; um software próprio como a Convecta cobra uma mensalidade fixa. As contas, com percentagens verificadas, e como mudar sem perder clientes.",
   olho: "Guia",
@@ -105,6 +107,7 @@ export const MARKETPLACE = artigo({
 export const PRECOS_ARTIGO = artigo({
   caminho: "/blog/quanto-custa-software-marcacoes-barbearia",
   titulo: "Quanto custa um software de marcações para barbearia (preços reais de 2026)",
+  italico: "(preços reais de 2026)",
   tituloSeo: "Quanto custa um software de marcações para barbearia em 2026 — preços reais",
   descricao: "Os preços reais de 2026 de software de marcações para barbearias em Portugal: grátis com limites, mensalidades de 8 a 119 €, comissões de 20 a 25 % por cliente novo e lembretes pagos por mensagem. Como comparar o custo total.",
   olho: "Guia",
@@ -146,6 +149,7 @@ export const PRECOS_ARTIGO = artigo({
 export const FALTAS = artigo({
   caminho: "/blog/como-reduzir-faltas-marcacoes-barbearia",
   titulo: "Como reduzir as faltas às marcações numa barbearia",
+  italico: "numa barbearia",
   tituloSeo: "Como reduzir as faltas às marcações numa barbearia — lembretes, prazos e lista de espera",
   descricao: "Quanto custa uma falta, o que funciona para as reduzir (lembretes, prazo de cancelamento, confirmação, lista de espera) e as diferenças entre lembretes por SMS, WhatsApp, email e notificação, com custos.",
   olho: "Guia",
@@ -184,6 +188,7 @@ export const FALTAS = artigo({
 export const COMISSOES_ARTIGO = artigo({
   caminho: "/blog/como-calcular-comissoes-barbeiros",
   titulo: "Como calcular e pagar comissões aos barbeiros",
+  italico: "comissões aos barbeiros",
   tituloSeo: "Como calcular e pagar comissões aos barbeiros — percentagens, exemplos e erros comuns",
   descricao: "Como se calculam as comissões dos barbeiros: percentagem sobre o serviço, sobre o que entra ou sobre o que sobra, renda de cadeira, exemplos com números e os erros que dão discussões no fim do mês.",
   olho: "Guia",
@@ -219,6 +224,7 @@ export const ARTIGOS = [MELHORES, MARKETPLACE, PRECOS_ARTIGO, FALTAS, COMISSOES_
 export const BLOG_INDICE = {
   caminho: "/blog",
   titulo: "Guias para donos de barbearia",
+  italico: "para donos de barbearia",
   tituloSeo: "Blog — guias para donos de barbearia em Portugal | Convecta",
   descricao: "Guias práticos para gerir uma barbearia em Portugal: software de marcações, marketplaces e comissões, preços reais, faltas, comissões dos barbeiros. Escritos pela Convecta, com datas e fontes.",
   olho: "Blog",

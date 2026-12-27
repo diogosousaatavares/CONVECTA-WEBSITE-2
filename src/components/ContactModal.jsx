@@ -110,7 +110,7 @@ export default function ContactModal() {
             className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-10 rounded-2xl"
             style={{
               backgroundColor: "var(--cv-ground)",
-              border: "1px solid rgba(254,233,109,0.12)",
+              border: "1px solid var(--cv-linha)",
               boxShadow: "0 32px 80px rgba(0,0,0,0.6)",
             }}
           >
@@ -131,11 +131,11 @@ export default function ContactModal() {
                     <div
                       key={i}
                       className="h-0.5 flex-1 rounded-full overflow-hidden"
-                      style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
+                      style={{ backgroundColor: "var(--cv-cinza)" }}
                     >
                       <motion.div
                         className="h-full rounded-full"
-                        style={{ backgroundColor: "var(--cv-amarelo)" }}
+                        style={{ backgroundColor: "var(--cv-acento)" }}
                         animate={{ width: i < step ? "100%" : i === step ? "60%" : "0%" }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                       />
@@ -157,7 +157,7 @@ export default function ContactModal() {
                   >
                     <h2
                       className="font-heading text-2xl lg:text-3xl text-ink mb-7 leading-tight"
-                      style={{ letterSpacing: "-0.01em" }}
+                      style={{ letterSpacing: "-0.045em" }}
                     >
                       {currentStep.label}
                     </h2>
@@ -184,7 +184,7 @@ export default function ContactModal() {
                         className="w-full bg-transparent py-3 text-ink text-base focus:outline-none resize-none transition-colors"
                         style={{
                           borderBottom: `1.5px solid ${error ? "#ef4444" : "var(--cv-linha)"}`,
-                          caretColor: "#fee96d",
+                          caretColor: "var(--cv-ink)",
                         }}
                       />
                     ) : (
@@ -199,7 +199,7 @@ export default function ContactModal() {
                         className="w-full bg-transparent py-3 text-ink text-xl focus:outline-none transition-colors"
                         style={{
                           borderBottom: `1.5px solid ${error ? "#ef4444" : "var(--cv-linha)"}`,
-                          caretColor: "#fee96d",
+                          caretColor: "var(--cv-ink)",
                         }}
                       />
                     )}
@@ -260,9 +260,9 @@ export default function ContactModal() {
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", damping: 15, stiffness: 350, delay: 0.1 }}
                   className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
-                  style={{ backgroundColor: "var(--cv-amarelo)" }}
+                  style={{ backgroundColor: "var(--cv-acento)" }}
                 >
-                  <CheckCircle size={28} style={{ color: "var(--cv-ink)" }} />
+                  <CheckCircle size={28} style={{ color: "var(--cv-acento-texto)" }} />
                 </motion.div>
                 <h3 className="font-heading text-2xl text-ink mb-3">Recebemos o teu pedido!</h3>
                 <p className="text-sm max-w-xs mx-auto mb-8" style={{ color: "var(--cv-ink-2)", lineHeight: 1.7 }}>

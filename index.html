@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#FBFAF8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="application-name" content="Convecta" />
   <meta name="apple-mobile-web-app-title" content="Convecta" />
   <meta name="format-detection" content="telephone=yes" />
@@ -28,8 +28,8 @@
   <meta property="og:title" content="Convecta — Marcações online e gestão para barbearias" />
   <meta property="og:description" content="Os teus clientes marcam sozinhos pelo site da tua barbearia. Tu recebes a notificação no telemóvel e geres agenda, caixa, comissões e cartão de fidelidade num só painel. Desde 19,99 €/mês, sem comissões." />
   <meta property="og:url" content="https://convecta.pt" />
-  <meta property="og:image" content="https://convecta.pt/og-image.png" />
-  <meta property="og:image:secure_url" content="https://convecta.pt/og-image.png" />
+  <meta property="og:image" content="https://convecta.pt/og-image-v2.png" />
+  <meta property="og:image:secure_url" content="https://convecta.pt/og-image-v2.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convecta — Marcações online e gestão para barbearias" />
   <meta name="twitter:description" content="Os teus clientes marcam sozinhos pelo site da tua barbearia. Agenda, caixa, comissões e cartão de fidelidade num só painel. Desde 19,99 €/mês, sem comissões." />
-  <meta name="twitter:image" content="https://convecta.pt/og-image.png" />
+  <meta name="twitter:image" content="https://convecta.pt/og-image-v2.png" />
   <!-- /seo:default -->
 
   <!-- Icones: o "C" da marca, gerado a partir do logotipo novo -->
@@ -59,10 +59,12 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- As letras da marca (Manrope e Cormorant Garamond itálico) vivem no
+       proprio site, em public/fonts, e nao no Google: chegam mais depressa e
+       ninguem de fora sabe quem visitou. As regras estao em src/index.css. -->
+  <link rel="preload" href="/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-garamond-italico-400.woff2" as="font" type="font/woff2" crossorigin />
 
   <!--
     Sem Google Analytics enquanto nao houver uma propriedade criada. Quando
@@ -73,7 +75,7 @@
   <body>
     <a href="#main-content"
        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
-              focus:z-50 focus:px-4 focus:py-2 focus:bg-[#fee96d] focus:text-black
+              focus:z-50 focus:px-4 focus:py-2 focus:bg-[#202124] focus:text-white
               focus:font-bold focus:rounded-lg focus:outline-none">
       Saltar para o conteúdo principal
     </a>
@@ -85,7 +87,8 @@
 
       A sequencia: o simbolo e desenhado a traco (preto primeiro, amarelo
       150ms depois), o traco transforma-se em cheio, o conjunto da um salto
-      curto, e no fim o amarelo inunda o ecra e desvanece para dentro da app.
+      curto, e no fim o grafite inunda o ecra e desvanece para dentro da app.
+      (O amarelo da marca fica so no simbolo: por isso o ecra nao se enche dele.)
 
       O `--s` encurta ou alonga tudo de uma vez (1 = o tempo de referencia).
       O `data-fim` diz ao script quando pode tirar isto do caminho.
@@ -113,12 +116,12 @@
         animation:cv-draw calc(var(--s)*900ms) cubic-bezier(.65,0,.35,1) both,
                   cv-fill calc(var(--s)*320ms) ease-out calc(var(--s)*820ms) forwards}
       .cv-logo .cv-b{stroke:#0b0b0b;fill:#0b0b0b}
-      .cv-logo .cv-y{stroke:#ffe45f;fill:#ffe45f;
+      .cv-logo .cv-y{stroke:#ffe55e;fill:#ffe55e;
         animation-delay:calc(var(--s)*150ms),calc(var(--s)*950ms)}
       .cv-logo .cv-g{animation:cv-pop calc(var(--s)*420ms) cubic-bezier(.3,1.6,.5,1) calc(var(--s)*1200ms) both}
       /* 90 e o que faz a mancha chegar aos cantos de um ecra grande: o raio
          fica em ~2000px mesmo com o logotipo no tamanho maximo. */
-      .cv-logo .cv-flood{fill:#ffe45f;transform:scale(0);
+      .cv-logo .cv-flood{fill:#202124;transform:scale(0);
         animation:cv-flood calc(var(--s)*600ms) cubic-bezier(.7,0,.3,1) calc(var(--s)*1800ms) forwards}
       @keyframes cv-draw{to{stroke-dashoffset:0}}
       @keyframes cv-fill{to{fill-opacity:1;stroke-width:0}}
@@ -159,7 +162,7 @@
     <div id="root"></div>
     <noscript>
       <!-- O essencial, para quem chega sem JavaScript: leitores muito antigos e alguns robôs. -->
-      <main style="font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px 20px; color: #111; line-height: 1.6;">
+      <main style="font-family: 'Manrope', system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px 20px; color: #202124; line-height: 1.6;">
         <h1>Convecta — marcações online e gestão para barbearias</h1>
         <p>Os teus clientes marcam sozinhos pelo site da tua barbearia, a qualquer hora. Tu recebes a notificação no telemóvel e geres a agenda, a caixa, as comissões, o stock e o cartão de fidelidade num só painel. Sem comissões por marcação. Três planos, desde 19,99 € por mês.</p>
         <p>Este site precisa de JavaScript para funcionar. Enquanto isso:</p>

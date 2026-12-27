@@ -47,14 +47,14 @@ export default function PagamentosEGoogle() {
       <style>{`
 .pg-topo{text-align:center;margin-bottom:34px}
 .pg-grelha{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pg-cartao{display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:24px;background:var(--cv-card,#fff);border:1px solid var(--cv-linha);box-shadow:0 24px 60px -40px rgba(36,32,28,.35);overflow:hidden}
-.pg-cartao .cv-olho{margin:0}
-.pg-cartao h3{font-family:var(--font-heading);font-weight:400;font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.15;margin:0}
+.pg-cartao{display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:24px;background:var(--cv-card,#fff);border:1px solid var(--cv-linha);box-shadow:0 24px 60px -40px rgba(32,33,36,.35);overflow:hidden}
+.pg-cartao .cv-olho{margin:0;min-height:24px;display:flex;align-items:center}
+.pg-cartao h3{font-family:var(--font-heading);font-weight:400;font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.15;letter-spacing:-.05em;word-spacing:.06em;margin:0}
 .pg-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pg-lista li{display:flex;gap:10px;align-items:center;font-size:1rem;font-weight:600;color:var(--cv-ink)}
-.pg-v{width:22px;height:22px;border-radius:50%;background:var(--cv-amarelo);color:var(--cv-ink);display:grid;place-items:center;flex-shrink:0}
-.pg-visual{position:relative;height:250px;margin-top:auto;border-radius:18px;background:var(--cv-ground,#F6F3EE)}
-.pg-pagar{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(290px,86%);padding:16px;border-radius:18px;background:#fff;border:1px solid var(--cv-linha);box-shadow:0 18px 40px -24px rgba(36,32,28,.35);display:grid;gap:10px}
+.pg-v{width:22px;height:22px;border-radius:50%;background:var(--cv-acento);color:var(--cv-acento-texto);display:grid;place-items:center;flex-shrink:0}
+.pg-visual{position:relative;height:250px;margin-top:auto;border-radius:18px;background:var(--cv-cinza)}
+.pg-pagar{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(290px,86%);padding:16px;border-radius:18px;background:#fff;border:1px solid var(--cv-linha);box-shadow:0 18px 40px -24px rgba(32,33,36,.35);display:grid;gap:10px}
 .pg-pagar-linha{display:flex;justify-content:space-between;font-size:.9rem;color:var(--cv-ink-2)}.pg-pagar-linha b{color:var(--cv-ink)}
 .pg-pagar-botao{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border-radius:999px;background:var(--cv-ink);color:var(--cv-card,#fff);font-weight:700;font-size:.9rem}
 .pg-pagar .po-logos{margin:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
@@ -66,7 +66,8 @@ export default function PagamentosEGoogle() {
 .pg-google .grs-nova{left:12px;bottom:14px}
 .pg-cartao .pg-mais{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--cv-ink);text-decoration:none}
 .pg-cartao .pg-mais:hover{text-decoration:underline}
-.pg-gratis{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--cv-amarelo);font-size:.75rem;font-weight:800;color:var(--cv-ink);vertical-align:2px}
+.pg-gratis{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--cv-acento);font-size:.75rem;font-weight:700;color:var(--cv-acento-texto);vertical-align:2px}
+@media (max-width:900px){.pg-visual .pod-aviso{transform:none}}
 @media (max-width:860px){.pg-grelha{grid-template-columns:1fr}.pg-cartao{padding:22px}}
 `}</style>
 

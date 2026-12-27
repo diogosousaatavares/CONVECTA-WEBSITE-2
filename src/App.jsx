@@ -50,12 +50,12 @@ const Paginas = () => {
         position: 'fixed', inset: 0,
         display: 'flex', alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#111111'
+        backgroundColor: 'var(--cv-ground, #fff)'
       }}>
         <div style={{
           width: 32, height: 32,
-          border: '3px solid rgba(254,233,109,0.2)',
-          borderTopColor: '#fee96d',
+          border: '3px solid var(--cv-cinza, #ebecee)',
+          borderTopColor: 'var(--cv-ink, #202124)',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite'
         }} />

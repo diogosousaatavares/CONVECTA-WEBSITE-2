@@ -132,9 +132,9 @@ export default function Contacto() {
                   <div className="text-center py-16">
                     <div
                       className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
-                      style={{ backgroundColor: "var(--cv-amarelo)" }}
+                      style={{ backgroundColor: "var(--cv-acento)" }}
                     >
-                      <Send size={24} className="text-ink" />
+                      <Send size={24} color="#fff" />
                     </div>
                     <h3 className="font-heading text-2xl text-ink mb-3">Recebemos o teu pedido.</h3>
                     <p className="text-ink-3 text-sm max-w-md mx-auto">
@@ -170,7 +170,7 @@ export default function Contacto() {
                           maxLength={100}
                           value={form.nome}
                           onChange={handleChange}
-                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-mustard transition-colors"
+                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-ink transition-colors"
                           placeholder="O teu nome"
                         />
                         {errors.nome && <p className="text-xs text-red-500 mt-1">{errors.nome}</p>}
@@ -187,7 +187,7 @@ export default function Contacto() {
                           maxLength={100}
                           value={form.negocio}
                           onChange={handleChange}
-                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-mustard transition-colors"
+                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-ink transition-colors"
                           placeholder="Nome do teu negócio"
                         />
                         {errors.negocio && <p className="text-xs text-red-500 mt-1">{errors.negocio}</p>}
@@ -206,7 +206,7 @@ export default function Contacto() {
                           maxLength={20}
                           value={form.telefone}
                           onChange={handleChange}
-                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-mustard transition-colors"
+                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-ink transition-colors"
                           placeholder="+351 ..."
                         />
                         {errors.telefone && <p className="text-xs text-red-500 mt-1">{errors.telefone}</p>}
@@ -223,7 +223,7 @@ export default function Contacto() {
                           maxLength={150}
                           value={form.email}
                           onChange={handleChange}
-                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-mustard transition-colors"
+                          className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-ink transition-colors"
                           placeholder="o-teu@email.com"
                         />
                         {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
@@ -240,7 +240,7 @@ export default function Contacto() {
                         maxLength={2000}
                         value={form.mensagem}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-mustard transition-colors resize-none"
+                        className="w-full bg-transparent border-b border-linha py-3 text-ink text-sm focus:outline-none focus:border-ink transition-colors resize-none"
                         placeholder="Quantos profissionais, como marcas hoje, o que te faz perder tempo…"
                       />
                       {errors.mensagem && <p className="text-xs text-red-500 mt-1">{errors.mensagem}</p>}
@@ -263,23 +263,23 @@ export default function Contacto() {
               <ScrollReveal delay={0.2}>
                 <div className="bg-light p-8 rounded-sm sticky top-28">
                   <div className="flex items-center gap-3 mb-6">
-                    <Clock size={16} className="text-mustard" />
+                    <Clock size={16} className="text-ink" />
                     <span className="text-xs font-bold uppercase tracking-wider text-ink-2">
-                      Resposta em dias úteis, até 24 h
+                      Resposta em dias úteis, até 24&nbsp;h
                     </span>
                   </div>
 
                   <div className="flex flex-col gap-5 mb-8">
                     <a href="mailto:geral@convecta.pt" className="flex items-center gap-3 text-sm text-ink-2 hover:text-ink transition-colors">
-                      <Mail size={16} className="text-mustard shrink-0" />
+                      <Mail size={16} className="text-ink shrink-0" />
                       geral@convecta.pt
                     </a>
                     <a href="tel:+351914874725" className="flex items-center gap-3 text-sm text-ink-2 hover:text-ink transition-colors">
-                      <Phone size={16} className="text-mustard shrink-0" />
+                      <Phone size={16} className="text-ink shrink-0" />
                       +351 914 874 725
                     </a>
                     <span className="flex items-start gap-3 text-sm text-ink-2">
-                      <MapPin size={16} className="text-mustard shrink-0 mt-0.5" />
+                      <MapPin size={16} className="text-ink shrink-0 mt-0.5" />
                       {SITE.morada.rua}, {SITE.morada.codigoPostal} {SITE.morada.cidade}
                     </span>
                     <a
@@ -288,7 +288,7 @@ export default function Contacto() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 text-sm text-ink-2 hover:text-ink transition-colors"
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-mustard"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ink"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                       @convecta.pt
                     </a>
                   </div>

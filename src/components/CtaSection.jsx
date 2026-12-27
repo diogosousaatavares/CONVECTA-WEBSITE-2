@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useContactModal } from "@/lib/ContactModalContext";
 import BotaoComecar from "@/components/BotaoComecar";
+import Marca from "@/components/Marca";
 import { SITE } from "@/lib/seo";
 
 /*
@@ -10,14 +11,15 @@ import { SITE } from "@/lib/seo";
  *
  * Era uma faixa preta com particulas a flutuar. Passa a ser branco com um
  * risco em cima e muito espaco: e o fim da pagina, nao precisa de gritar.
+ * `italico` e o fim do titulo, na segunda letra da marca (ver Marca.jsx).
  */
-export default function CtaSection({ title, buttonText = "Falar connosco", href, to, secondaryText, secondaryWhatsApp = false }) {
+export default function CtaSection({ title, italico, buttonText = "Falar connosco", href, to, secondaryText, secondaryWhatsApp = false }) {
   const { open: abrirModal } = useContactModal();
 
   return (
     <section className="cv-wrap cv-sec" style={{ paddingTop: 96, paddingBottom: 104 }}>
       <ScrollReveal>
-        <h2 className="cv-h2" style={{ marginBottom: 32 }}>{title}</h2>
+        <h2 className="cv-h2" style={{ marginBottom: 32 }}><Marca texto={title} italico={italico} /></h2>
         {/* `to` e uma rota nossa e leva o botao forte: e o fim da pagina,
             e quem chegou ate aqui leu tudo — e o momento de pedir. */}
         {to

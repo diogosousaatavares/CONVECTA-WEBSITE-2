@@ -109,9 +109,9 @@ export default function ComoFunciona() {
             <span className="text-ink-2">Como funciona</span>
           </nav>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[var(--cv-amarelo-texto)] mb-4">Convecta Booking · Como funciona</p>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-ink-3 mb-4">Convecta Booking · Como funciona</p>
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl text-ink mb-6 leading-tight">
-              Do registo à primeira marcação online.
+              Do registo <span className="cv-marca">à primeira marcação online.</span>
             </h1>
             <p className="text-ink-2 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-light">
               Não há proposta comercial, orçamento nem semanas de "implementação". Há uma chamada de 15 minutos e o teu negócio criado, em regra, no próprio dia. Isto é o caminho todo.
@@ -129,8 +129,8 @@ export default function ComoFunciona() {
               <ScrollReveal key={p.n} delay={i * 0.05} variant="fadeInUp">
                 <li className="grid grid-cols-[auto_1fr] gap-5 lg:gap-8 p-6 lg:p-8 rounded-2xl bg-card border border-linha">
                   <div className="flex flex-col items-center gap-3">
-                    <span className="font-heading text-3xl text-[var(--cv-amarelo-texto)] leading-none">{p.n}</span>
-                    <div className="w-10 h-10 rounded-xl bg-[var(--cv-amarelo)]/10 text-[var(--cv-amarelo-texto)] flex items-center justify-center border border-[var(--cv-amarelo)]/20">
+                    <span className="font-heading text-3xl text-ink leading-none">{p.n}</span>
+                    <div className="w-10 h-10 rounded-xl bg-cinza text-ink flex items-center justify-center">
                       <p.icon size={18} />
                     </div>
                   </div>
@@ -139,7 +139,7 @@ export default function ComoFunciona() {
                     <h2 className="font-heading text-2xl lg:text-3xl text-ink mb-2 leading-snug">{p.titulo}</h2>
                     <p className="text-ink-2 text-sm lg:text-base leading-relaxed">{p.texto}</p>
                     {p.link && (
-                      <Link to={p.link.to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[var(--cv-amarelo-texto)] hover:text-ink transition-colors">
+                      <Link to={p.link.to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-ink hover:opacity-70 transition-opacity">
                         {p.link.label} <ArrowRight size={14} />
                       </Link>
                     )}
@@ -155,15 +155,15 @@ export default function ComoFunciona() {
                 <h3 className="font-heading text-xl text-ink mb-3">O que precisas de ter</h3>
                 <ul className="space-y-2 text-sm text-ink-2">
                   {["Um telemóvel ou computador com browser", "A lista de serviços, com duração e preço", "O horário do negócio e de cada profissional", "O logótipo, se tiveres (senão, o nome chega)"].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5"><Check size={15} className="text-[var(--cv-amarelo-texto)] shrink-0 mt-0.5" /> {t}</li>
+                    <li key={t} className="flex items-start gap-2.5"><Check size={15} className="text-ink shrink-0 mt-0.5" /> {t}</li>
                   ))}
                 </ul>
               </div>
-              <div className="p-6 rounded-2xl border border-[var(--cv-amarelo)]/25 bg-[var(--cv-amarelo)]/[0.05]">
+              <div className="p-6 rounded-2xl border border-linha bg-light">
                 <h3 className="font-heading text-xl text-ink mb-3">O que a Convecta trata</h3>
                 <ul className="space-y-2 text-sm text-ink-2">
                   {[`O teu endereço em ${SITE.dominioApps} e o alojamento`, "O site dos teus clientes e o painel, com a tua marca", "As atualizações — sem custos extra, sem versões a comprar", "Suporte por telefone e WhatsApp, por quem fez a app"].map((t) => (
-                    <li key={t} className="flex items-start gap-2.5"><Check size={15} className="text-[var(--cv-amarelo-texto)] shrink-0 mt-0.5" /> {t}</li>
+                    <li key={t} className="flex items-start gap-2.5"><Check size={15} className="text-ink shrink-0 mt-0.5" /> {t}</li>
                   ))}
                 </ul>
               </div>
@@ -177,7 +177,7 @@ export default function ComoFunciona() {
         <div className="max-w-3xl mx-auto">
           <ScrollReveal>
             <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-4">Depois de lançar</p>
-            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Um dia com marcações online no teu negócio</h2>
+            <h2 className="font-heading text-3xl lg:text-5xl text-ink mb-4 leading-tight">Um dia com marcações online <span className="cv-marca">no teu negócio</span></h2>
             <p className="text-ink-2 text-base leading-relaxed mb-10">
               Nomes e horas inventados; o que a app faz em cada momento é exatamente isto.
             </p>
@@ -186,8 +186,8 @@ export default function ComoFunciona() {
             {UM_DIA.map((m, i) => (
               <ScrollReveal key={m.hora} delay={i * 0.04}>
                 <li className="pl-8 relative">
-                  <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[var(--cv-amarelo)] border-2 border-white flex items-center justify-center">
-                    <m.icon size={10} color="#111" />
+                  <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-ink border-2 border-white flex items-center justify-center">
+                    <m.icon size={10} color="#fff" />
                   </span>
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink-3 mb-1 tabular-nums">{m.hora}</p>
                   <p className="text-ink-2 text-sm lg:text-base leading-relaxed">{m.texto}</p>
@@ -197,8 +197,8 @@ export default function ComoFunciona() {
           </ol>
           <ScrollReveal>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <Link to="/funcionalidades" className="inline-flex items-center gap-1.5 font-bold text-ink border-b-2 border-[var(--cv-amarelo)] py-1">Todas as funcionalidades <ArrowRight size={14} /></Link>
-              <Link to="/comecar" className="inline-flex items-center gap-1.5 font-bold text-ink border-b-2 border-[var(--cv-amarelo)] py-1"><LayoutDashboard size={14} /> Criar o meu negócio</Link>
+              <Link to="/funcionalidades" className="inline-flex items-center gap-1.5 font-bold text-ink border-b border-ink py-1">Todas as funcionalidades <ArrowRight size={14} /></Link>
+              <Link to="/comecar" className="inline-flex items-center gap-1.5 font-bold text-ink border-b border-ink py-1"><LayoutDashboard size={14} /> Criar o meu negócio</Link>
             </div>
           </ScrollReveal>
         </div>
@@ -207,26 +207,26 @@ export default function ComoFunciona() {
       {/* PERGUNTAS */}
       <section className="py-20 px-6 lg:px-12">
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs uppercase tracking-[0.25em] font-bold text-[var(--cv-amarelo-texto)] mb-2">Antes de começar</p>
-          <h2 className="font-heading text-3xl text-ink mb-8">O que costumam perguntar nesta fase</h2>
+          <p className="text-xs uppercase tracking-[0.25em] font-bold text-ink-3 mb-2">Antes de começar</p>
+          <h2 className="font-heading text-3xl text-ink mb-8">O que costumam perguntar <span className="cv-marca">nesta fase</span></h2>
           <div className="space-y-4">
             {PERGUNTAS.map((p) => (
               <details key={p.q} className="p-4 rounded-xl bg-card border border-linha group cursor-pointer">
                 <summary className="text-ink font-bold text-sm flex items-center justify-between gap-4">
                   <span>{p.q}</span>
-                  <span className="text-[var(--cv-amarelo-texto)] group-open:rotate-180 transition-transform">↓</span>
+                  <span className="text-ink-3 group-open:rotate-180 transition-transform">↓</span>
                 </summary>
                 <p className="text-ink-2 text-sm mt-3 leading-relaxed font-light">{p.a}</p>
               </details>
             ))}
           </div>
           <p className="text-sm text-ink-3 mt-6">
-            Mais respostas nas <Link to="/faq" className="text-[var(--cv-amarelo-texto)] underline underline-offset-2">perguntas frequentes</Link>.
+            Mais respostas nas <Link to="/faq" className="text-ink underline underline-offset-2">perguntas frequentes</Link>.
           </p>
         </div>
       </section>
 
-      <CtaSection title="O primeiro passo demora dois minutos." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco primeiro" />
+      <CtaSection title="O primeiro passo demora dois minutos." italico="demora dois minutos." buttonText="Começar grátis" to="/comecar" secondaryText="ou fala connosco primeiro" />
 
       {/* No telemóvel esta página tem oito ecrãs: o botão tem de
           voltar sozinho quando o de cima já saiu de vista. */}
