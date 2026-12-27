@@ -144,7 +144,7 @@ const AINDA_NAO = [
   },
   {
     icon: Ban,
-    titulo: "Assinaturas, pacotes e cupões",
+    titulo: "Assinaturas e cupões",
     texto: "Não fazem parte da app hoje. Quando fizerem, aparecem aqui primeiro — não vendemos o que ainda não gravou uma única marcação.",
   },
 ];

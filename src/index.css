@@ -2041,6 +2041,63 @@ body.cv-com-barra { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .pd-cartao { transition: none; }
 }
 
+/* ── Funcionalidades em ícones, a rolar (27/12/2026) ─────────────────────
+   Como os destaques do Instagram: bola, anel e o nome por baixo. Só se
+   desenha (e só pede a folha dos ícones) quando está quase à vista. */
+.fr { overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 668px; }
+.fr-filas { display: grid; gap: 30px; max-width: 2400px; margin: 46px auto 38px; }
+.fr-fila {
+  overflow: hidden; padding: 8px 0 2px; touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.fr-trilho { display: flex; width: max-content; animation: fr-rola 75s linear infinite; }
+.fr-volta .fr-trilho { animation-direction: reverse; }
+.fr-na-mao .fr-trilho { animation-play-state: paused; }
+@keyframes fr-rola { to { transform: translate3d(-50%, 0, 0); } }
+.fr-lista { display: flex; list-style: none; margin: 0; padding: 0; }
+.fr-item { width: 142px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.fr-bola {
+  width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cv-card); border: 2px solid #DFE1E5;
+  box-shadow: inset 0 0 0 5px var(--cv-card), inset 0 0 0 60px var(--cv-ground);
+  transition: transform .25s ease;
+}
+.fr-bola i { display: block; width: 48px; height: 48px; background: url('/icones/funcionalidades-v1.webp') no-repeat 0 0 / 700% 600%; }
+.fr-nome { font-size: .9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--cv-ink); white-space: nowrap; }
+/* Só com rato: num telemóvel o «hover» fica preso depois de um toque. */
+@media (hover: hover) {
+  .fr-filas:hover .fr-trilho { animation-play-state: paused; }
+  .fr-item:hover .fr-bola { transform: scale(1.06); }
+}
+@media (max-width: 860px) {
+  .fr { contain-intrinsic-size: auto 546px; }
+  .fr-filas { gap: 24px; margin: 34px auto 30px; }
+  .fr-fila { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .fr-item { width: 122px; gap: 11px; }
+  .fr-bola { width: 82px; height: 82px; }
+  .fr-bola i { width: 42px; height: 42px; }
+  .fr-nome { font-size: .8125rem; }
+}
+/* Quem pediu menos movimento vê tudo parado: no computador em grelha, no
+   telemóvel nas mesmas duas filas, que se empurram com o dedo. */
+@media (prefers-reduced-motion: reduce) {
+  .fr-trilho { animation: none; }
+  .fr-lista[aria-hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 861px) {
+  .fr { content-visibility: visible; }
+  .fr-trilho { width: auto; }
+  .fr-lista { flex-wrap: wrap; justify-content: center; gap: 26px 0; }
+  .fr-fila { -webkit-mask-image: none; mask-image: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .fr-fila { overflow-x: auto; touch-action: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+  .fr-fila::-webkit-scrollbar { display: none; }
+  .fr-lista { padding-right: 44px; }
+}
+
 /* ── Porquê a Convecta (questionário no fim do registo) ── */
 .pc-btn {
   display: inline-flex; align-items: center; gap: 8px;
