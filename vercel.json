@@ -122,6 +122,14 @@
       "destination": "/marcacoes-online-barbearia.html"
     },
     {
+      "source": "/marcacoes-online",
+      "destination": "/marcacoes-online.html"
+    },
+    {
+      "source": "/agendamento-online",
+      "destination": "/agendamento-online.html"
+    },
+    {
       "source": "/gestao-barbearia",
       "destination": "/gestao-barbearia.html"
     },
