@@ -9,7 +9,6 @@ import PricingSection from "@/components/PricingSection";
 import FundoLinhas from "@/components/FundoLinhas";
 import HeroVideo from "@/components/HeroVideo";
 import AcessoTotal, { VideoApps } from "@/components/AcessoTotal";
-import PagamentosEGoogle from "@/components/PagamentosEGoogle";
 import PersonalizacaoDemo from "@/components/PersonalizacaoDemo";
 import BotaoComecar from "@/components/BotaoComecar";
 import BarraComecarFixa from "@/components/BarraComecarFixa";
@@ -99,9 +98,10 @@ export default function Home() {
       {/* ── 3. Personalização — o ponto forte, para experimentar ──── */}
       <PersonalizacaoDemo />
 
-      {/* ── 5. Pagamentos online (15/10/2026) ───────────────────── */}
-      <PagamentosEGoogle />
-
+      {/* A secção «Recebe antes. Aparece primeiro.» (pagamentos online e
+          avaliações no Google) saiu a 27/12/2026, a pedido do Diogo. O
+          desenho continua em components/PagamentosEGoogle.jsx, e os
+          pagamentos têm a página própria, em /pagamentos-online. */}
 
       {/* ── 6. Planos ───────────────────────────────────────────── */}
       <PricingSection semApelo />
