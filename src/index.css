@@ -2044,7 +2044,9 @@ body.cv-com-barra { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 /* ── Funcionalidades em ícones, a rolar (27/12/2026) ─────────────────────
    Como os destaques do Instagram: bola, anel e o nome por baixo. Só se
    desenha (e só pede a folha dos ícones) quando está quase à vista. */
-.fr { overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 668px; }
+.fr { position: relative; overflow: hidden; border-top: 0; content-visibility: auto; contain-intrinsic-size: auto 668px; }
+/* As filas vão de ponta a ponta; a linha de cima tem a largura das outras. */
+.fr::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1120px, 100%); height: 1px; transform: translateX(-50%); background: var(--cv-linha); }
 .fr-filas { display: grid; gap: 30px; max-width: 2400px; margin: 46px auto 38px; }
 .fr-fila {
   overflow: hidden; padding: 8px 0 2px; touch-action: pan-y pinch-zoom;
@@ -2064,7 +2066,17 @@ body.cv-com-barra { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   box-shadow: inset 0 0 0 5px var(--cv-card), inset 0 0 0 60px var(--cv-ground);
   transition: transform .25s ease;
 }
-.fr-bola i { display: block; width: 48px; height: 48px; background: url('/icones/funcionalidades-v1.webp') no-repeat 0 0 / 700% 600%; }
+/* O emoji: fora da Apple vem da folha, com o escrito escondido. */
+.fr-bola i {
+  width: 48px; height: 48px; display: grid; place-content: center; overflow: hidden;
+  font-size: 0; font-style: normal; line-height: 1; color: transparent;
+  background: url('/icones/emojis-v1.webp') no-repeat 0 0 / 700% 600%;
+}
+/* No iPhone e no iPad desenha-o o próprio telemóvel, e a folha nem se pede. */
+@supports (font: -apple-system-body) {
+  .fr-bola i { overflow: visible; font-size: 40px; font-family: "Apple Color Emoji"; color: inherit; background: none; }
+  .fr-bola .fr-google { background: url('/icones/google-v1.webp') no-repeat center / contain; }
+}
 .fr-nome { font-size: .9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--cv-ink); white-space: nowrap; }
 /* Só com rato: num telemóvel o «hover» fica preso depois de um toque. */
 @media (hover: hover) {
@@ -2078,6 +2090,7 @@ body.cv-com-barra { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .fr-item { width: 122px; gap: 11px; }
   .fr-bola { width: 82px; height: 82px; }
   .fr-bola i { width: 42px; height: 42px; }
+  @supports (font: -apple-system-body) { .fr-bola i { font-size: 34px; } }
   .fr-nome { font-size: .8125rem; }
 }
 /* Quem pediu menos movimento vê tudo parado: no computador em grelha, no

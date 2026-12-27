@@ -16,29 +16,36 @@ import ScrollReveal from "@/components/ScrollReveal";
  * que está em lib/modulos.js por acabar: comandas, cupões e subscrições).
  * O nome tem de caber numa linha: 17 letras, no máximo.
  *
- * O número é o lugar do ícone na folha (public/icones/funcionalidades-v1.webp,
- * 7 por fila, 6 filas): um pedido em vez de quarenta e dois, e nenhum aparece
- * atrasado a meio do caminho. Trocar a ordem ou tirar um é só mexer aqui;
- * juntar um ícone novo pede uma folha nova, com nome novo (-v2).
- * São os Fluent Emoji 3D da Microsoft (licença MIT) — imagens, e não emojis
- * escritos, para serem iguais no iPhone, no Android e no computador.
+ * OS ÍCONES SÃO EMOJIS («quero que os ícones sejam estilo emoji»). No iPhone e
+ * no iPad o emoji vai escrito e é o telemóvel que o desenha: ficam os mesmos
+ * dos destaques. Nos outros vem de uma folha com os da Google, os mais
+ * parecidos, porque o Windows tem uns muito diferentes (ver .fr-bola i em
+ * index.css). O das avaliações é sempre imagem.
+ *
+ * O número é o lugar na folha (public/icones/emojis-v1.webp, 7 por fila, 6
+ * filas). Trocar a ordem ou tirar um é só mexer aqui; juntar um novo pede uma
+ * folha nova, com nome novo (-v2).
  */
 const COLUNAS = 7;
 const LINHAS = 6;
 const FILAS = [
   [
-    [0, "Agenda"], [1, "A tua app"], [2, "Pagamentos online"], [3, "Mais avaliações"],
-    [4, "Lembretes"], [5, "Fidelidade"], [6, "Clientes"], [7, "Caixa"], [8, "Comissões"],
-    [9, "Relatórios"], [10, "O teu design"], [11, "Packs"], [12, "Lista de espera"],
-    [13, "Última hora"], [14, "Clientes voltam"], [15, "Equipa"], [16, "Reagendar"],
-    [17, "Horários"], [18, "Excel"], [19, "Aniversários"], [20, "Orçamentos"],
+    [0, "📅", "Agenda"], [1, "📱", "A tua app"], [2, "💳", "Pagamentos online"],
+    [3, null, "Mais avaliações"], [4, "⏰", "Lembretes"], [5, "🎁", "Fidelidade"],
+    [6, "👥", "Clientes"], [7, "💰", "Caixa"], [8, "💸", "Comissões"],
+    [9, "📊", "Relatórios"], [10, "🎨", "O teu design"], [11, "🎟️", "Packs"],
+    [12, "⏳", "Lista de espera"], [13, "⚡", "Última hora"], [14, "🔁", "Clientes voltam"],
+    [15, "🤝", "Equipa"], [16, "🗓️", "Reagendar"], [17, "🕒", "Horários"],
+    [18, "📗", "Excel"], [19, "🎂", "Aniversários"], [20, "📝", "Orçamentos"],
   ],
   [
-    [21, "Marcações 24h"], [22, "Notificações"], [23, "Menos faltas"], [24, "Stock"],
-    [25, "Produtos"], [26, "Serviços"], [27, "Receitas"], [28, "Férias"], [29, "Desempenho"],
-    [30, "Descontos"], [31, "Gorjetas"], [32, "Fornecedores"], [33, "O teu link"],
-    [34, "Galeria"], [35, "Barbearia + salão"], [36, "Posts prontos"], [37, "Confirmação"],
-    [38, "Receção"], [39, "Encaixes"], [40, "Feriados"], [41, "Dados seguros"],
+    [21, "🌙", "Marcações 24h"], [22, "🔔", "Notificações"], [23, "💶", "Menos faltas"],
+    [24, "📦", "Stock"], [25, "🧴", "Produtos"], [26, "✂️", "Serviços"],
+    [27, "📈", "Receitas"], [28, "🏖️", "Férias"], [29, "🏆", "Desempenho"],
+    [30, "🏷️", "Descontos"], [31, "🪙", "Gorjetas"], [32, "🚚", "Fornecedores"],
+    [33, "🔗", "O teu link"], [34, "🖼️", "Galeria"], [35, "💈", "Barbearia + salão"],
+    [36, "📸", "Posts prontos"], [37, "✅", "Confirmação"], [38, "🛎️", "Receção"],
+    [39, "🧩", "Encaixes"], [40, "🎉", "Feriados"], [41, "🔒", "Dados seguros"],
   ],
 ];
 
@@ -48,9 +55,9 @@ const lugarNaFolha = n =>
 function Lista({ itens, copia = false }) {
   return (
     <ul className="fr-lista" aria-hidden={copia || undefined}>
-      {itens.map(([n, nome]) => (
+      {itens.map(([n, emoji, nome]) => (
         <li key={n} className="fr-item">
-          <span className="fr-bola"><i style={{ backgroundPosition: lugarNaFolha(n) }} /></span>
+          <span className="fr-bola" aria-hidden="true"><i className={emoji ? undefined : "fr-google"} style={{ backgroundPosition: lugarNaFolha(n) }}>{emoji}</i></span>
           <span className="fr-nome">{nome}</span>
         </li>
       ))}

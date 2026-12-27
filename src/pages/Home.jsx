@@ -96,15 +96,17 @@ export default function Home() {
       {/* ── 2. O vídeo: logo a seguir ao topo ─────────────────────── */}
       <VideoApps />
 
+      {/* ── 2b. Todas as funcionalidades, em ícones a rolar: logo a seguir
+          ao vídeo do YouTube (27/12/2026, pedido do Diogo) ────────── */}
+      <FuncionalidadesARolar />
+
       {/* ── 3. Personalização — o ponto forte, para experimentar ──── */}
       <PersonalizacaoDemo />
 
       {/* A secção «Recebe antes. Aparece primeiro.» (pagamentos online e
           avaliações no Google) saiu a 27/12/2026, a pedido do Diogo. O
           desenho continua em components/PagamentosEGoogle.jsx, e os
-          pagamentos têm a página própria, em /pagamentos-online. No lugar
-          dela ficam todas as funcionalidades, em ícones a rolar. */}
-      <FuncionalidadesARolar />
+          pagamentos têm a página própria, em /pagamentos-online. */}
 
       {/* ── 6. Planos ───────────────────────────────────────────── */}
       <PricingSection semApelo />
