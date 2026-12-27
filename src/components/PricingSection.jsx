@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import DoisTipos from "@/components/DoisTipos";
+import BotaoComecar from "@/components/BotaoComecar";
 import { enviarContacto } from '@/lib/contactos';
 import FundoLinhas from "@/components/FundoLinhas";
 
@@ -15,6 +16,9 @@ import FundoLinhas from "@/components/FundoLinhas";
 
 /* ── o pedido de preço (10/11/2026: o site deixa de mostrar preços) ── */
 const PROFISSIONAIS = ["Só eu", "2 a 3", "4 a 6", "7 ou mais"];
+// O mesmo, nas contas do registo (/comecar). «4 a 6» fica de fora de
+// propósito: tanto dá 5 como 6, e aí é o registo que pergunta.
+const PESSOAS = { "Só eu": 1, "2 a 3": 3, "7 ou mais": 7 };
 const PRECISA = ["Pagamentos online", "Lembretes", "Gestão da equipa", "Website"];
 const telLimpo = t => String(t || "").replace(/[^\d+]/g, "");
 const telValido = t => telLimpo(t).replace(/^\+?351/, "").replace(/\D/g, "").length === 9;
@@ -35,6 +39,12 @@ function PedidoPreco() {
   const [aEnviar, setAEnviar] = useState(false);
   const [feito, setFeito] = useState(false);
   const s = (k, v) => setF(x => ({ ...x, [k]: v }));
+  // O cartão encolhe ao enviar: sem isto, num telemóvel pequeno a resposta (e
+  // o botão de montar a app) ficava por cima do que se está a ver.
+  const resposta = useRef(null);
+  useEffect(() => {
+    if (feito) resposta.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [feito]);
   async function enviar(e) {
     e.preventDefault();
     if (!f.nome.trim()) return setErro("Escreve o teu nome.");
@@ -51,13 +61,18 @@ function PedidoPreco() {
       setFeito(true);
     } catch (err) { setErro(err.message || "Não foi possível enviar. Tenta outra vez."); } finally { setAEnviar(false); }
   }
+  /* 27/12/2026 (Diogo): o formulário dá logo acesso à construção da app. O
+     contacto já ficou guardado; o que ele escreveu segue para o registo, que
+     só pergunta o que falta (o tipo de negócio e a palavra-passe). */
   if (feito) {
+    const pedido = { nome: f.nome.trim(), negocio: f.barbearia.trim(), telefone: telLimpo(f.telefone), email: f.email.trim().toLowerCase(), pessoas: PESSOAS[prof] };
     return (
-      <div className="pp-cartao pp-feito">
+      <div className="pp-cartao pp-feito" ref={resposta} role="status">
         <div className="pp-ok"><Check size={24} strokeWidth={3} /></div>
-        <p className="cv-h3" style={{ margin: 0 }}>Recebemos, {f.nome.trim().split(" ")[0]}.</p>
-        <p className="cv-texto" style={{ margin: 0 }}>Ligamos-te com uma proposta à medida da {f.barbearia.trim()}. Se preferires, fala já connosco:</p>
-        <a className="cv-btn" href={`https://wa.me/351914874725?text=${encodeURIComponent("Olá! Pedi o preço da Convecta no site.")}`} target="_blank" rel="noopener noreferrer">WhatsApp · 914 874 725 <ArrowRight size={15} /></a>
+        <p className="cv-h3" style={{ margin: 0 }}>Recebemos, {f.nome.trim().split(" ")[0]}. <span className="cv-marca">Agora, a tua app.</span></p>
+        <p className="cv-texto" style={{ margin: 0 }}>Ligamos-te com a proposta. Entretanto, começa já a montá-la.</p>
+        <BotaoComecar origem="pedido_preco" state={{ pedido }}>Montar a minha app</BotaoComecar>
+        <a className="cv-btn-linha" href={`https://wa.me/351914874725?text=${encodeURIComponent("Olá! Pedi o preço da Convecta no site.")}`} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
       </div>
     );
   }

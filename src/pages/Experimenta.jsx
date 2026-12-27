@@ -7,6 +7,8 @@ import { PLANOS, VERSAO_ACORDO } from '@/lib/seo';
 import { supabase, temSupabase } from '@/lib/supabase';
 import { enviarContacto } from '@/lib/contactos';
 import { lerOrigem, guardarOrigem } from '@/lib/origem';
+import { PAINEL, urlDoPainel } from '@/lib/painel';
+import AbrirNoNavegador, { emBrowserDeApp } from '@/components/AbrirNoNavegador';
 
 /*
  * /experimenta — A LANDING DE CONVERSÃO (10/11/2026, Diogo).
@@ -21,7 +23,6 @@ import { lerOrigem, guardarOrigem } from '@/lib/origem';
  * quente». O contacto vai logo para pedir_contacto, para não se perder.
  */
 
-const PAINEL = 'https://administrador.marcacoes.app';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESERVADOS = ['www', 'admin', 'administrador', 'api', 'app', 'super', 'superadmin', 'portal', 'painel', 'mail', 'email', 'static', 'cdn', 'assets', 'blog', 'suporte', 'ajuda', 'conta', 'login', 'convecta', 'gestao'];
 const slugDe = nome => (nome || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -271,6 +272,7 @@ export default function Experimenta() {
   const [erro, setErro] = useState('');
   const [aEnviar, setAEnviar] = useState(false);
   const [feito, setFeito] = useState(false);
+  const [fimNaApp, setFimNaApp] = useState(''); // dentro do Instagram: o endereço para abrir no navegador
   const s = (k, v) => setF(x => ({ ...x, [k]: v }));
   const slug = slugDe(f.barbearia);
 
@@ -325,6 +327,7 @@ export default function Experimenta() {
       melhorar.length ? `Quer melhorar: ${melhorar.join(', ')}` : '',
     ].filter(Boolean).join('\n');
     setAEnviar(true);
+    let aSair = false;
     if (!contactoEnviado.current) { contactoEnviado.current = true; enviarContacto({ nome: f.nome.trim(), negocio: f.barbearia.trim(), telefone: telLimpo(f.telefone), email: f.email.trim().toLowerCase(), mensagem: texto }).catch(() => {}); }
     try {
       const { data, error } = await supabase().auth.signUp({
@@ -352,14 +355,28 @@ export default function Experimenta() {
       // a conta volta sem «identities». Dizer-lhe, em vez de o pôr à espera de um email que não chega.
       if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return setErro(JA_TEM_CONTA);
       try { window.trackEvent?.('landing_conta_criada', { profissionais: prof, gestao }); } catch { /* sem analytics */ }
+      /* 27/12/2026 (Diogo): daqui vai direto montar a app, como no /comecar.
+         Com a confirmação de email desligada no Supabase vem logo a sessão;
+         antes mostrava-se «Confirma o teu email» na mesma e a pessoa ficava à
+         espera de uma mensagem que nunca era enviada. O ecrã de baixo só serve
+         se a confirmação voltar a ser ligada. */
+      if (data?.session) {
+        aSair = true;
+        const url = await urlDoPainel(data.session);
+        if (emBrowserDeApp()) { setFimNaApp(url); window.scrollTo(0, 0); } else window.location.href = url;
+        return;
+      }
       setFeito(true);
       window.scrollTo(0, 0);
     } catch (err) {
+      aSair = false;
       setErro(err.message || 'Não foi possível criar a conta.');
     } finally {
-      setAEnviar(false);
+      if (!aSair) setAEnviar(false);
     }
   }
+
+  if (fimNaApp) return <AbrirNoNavegador url={fimNaApp} />;
 
   /* ── OBRIGADO ─────────────────────────────────────────────────────────── */
   if (feito) {
@@ -534,8 +551,15 @@ export default function Experimenta() {
         {seguir ? (
           <motion.div className="xp-seguir" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
             <div className="xp-seguir-ok"><Check size={26} /></div>
-            <h3>Obrigado{f.nome.trim() ? `, ${f.nome.trim().split(' ')[0]}` : ''}. <span className="cv-marca">Recebemos o teu contacto.</span></h3>
-            <div className="xp-seguir-rotulo">O que acontece a seguir</div>
+            <h3>Obrigado{f.nome.trim() ? `, ${f.nome.trim().split(' ')[0]}` : ''}. <span className="cv-marca">Agora, a tua app.</span></h3>
+            {/* 27/12/2026 (Diogo): montar a app vem primeiro. Estava no fim, por
+                baixo dos três passos — no telemóvel nem se via. */}
+            <div className="xp-seguir-ja">
+              <b>{slug || 'a-tua-barbearia'}.marcacoes.app</b>
+              <span>Fica pronta em 1 minuto.</span>
+              <button type="button" className="xp-btn" onClick={() => { setSeguir(false); setDir(1); setPasso(PASSOS.indexOf('conta')); try { window.trackEvent?.('landing_criar_ja'); } catch { /* */ } }}>Montar a minha app <ArrowRight size={18} /></button>
+            </div>
+            <div className="xp-seguir-rotulo">Preferes esperar?</div>
             <ol className="xp-seguir-passos">
               {[
                 ['Ligamos-te hoje', 'Para conhecer a tua barbearia. 5 minutos.'],
@@ -547,11 +571,6 @@ export default function Experimenta() {
                 </motion.li>
               ))}
             </ol>
-            <div className="xp-seguir-ja">
-              <b>Não queres esperar?</b>
-              <span>Cria já a tua app — fica pronta em 1 minuto: <b>{slug || 'a-tua-barbearia'}.marcacoes.app</b></span>
-              <button type="button" className="xp-btn" onClick={() => { setSeguir(false); setDir(1); setPasso(PASSOS.indexOf('conta')); try { window.trackEvent?.('landing_criar_ja'); } catch { /* */ } }}>Criar já a minha app <ArrowRight size={18} /></button>
-            </div>
             <div className="xp-seguir-contactos">
               <a href="tel:+351914874725"><span><Phone size={20} /></span><small>Telefone</small><b>914 874 725</b></a>
               <a href={`https://wa.me/351914874725?text=${encodeURIComponent('Olá! Acabei de deixar o meu contacto na página da Convecta.')}`} target="_blank" rel="noopener noreferrer"><span className="wpp"><MessageCircle size={20} /></span><small>WhatsApp</small><b>Fala connosco</b></a>
@@ -881,7 +900,7 @@ const CSS = `
 .xp-seguir-n{font-family:var(--font-heading);font-weight:400;letter-spacing:-.05em;font-size:40px;line-height:1;color:var(--xp-acento);min-width:30px}
 .xp-seguir-passos b{display:block;font-size:17px;font-weight:700}.xp-seguir-passos small{display:block;font-size:14.5px;color:var(--xp-suave);margin-top:2px}
 .xp-seguir-ja{display:grid;gap:8px;padding:18px;border-radius:18px;background:var(--xp-claro);color:var(--xp-tinta)}
-.xp-seguir-ja>b{font-size:18px}.xp-seguir-ja>span{font-size:14.5px;color:var(--xp-tinta-suave)}.xp-seguir-ja>span b{color:var(--xp-tinta)}
+.xp-seguir-ja>b{font-size:18px;overflow-wrap:anywhere}.xp-seguir-ja>span{font-size:14.5px;color:var(--xp-tinta-suave)}.xp-seguir-ja>span b{color:var(--xp-tinta)}
 .xp-seguir-ja .xp-btn{margin-top:6px;width:100%;background:var(--xp-tinta);color:#fff;box-shadow:none}
 .xp-seguir-contactos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .xp-seguir-contactos a{display:grid;gap:4px;padding:14px;border-radius:16px;border:1px solid var(--xp-linha);background:rgba(255,255,255,.03);color:var(--xp-texto);text-decoration:none}

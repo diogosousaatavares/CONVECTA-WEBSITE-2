@@ -1,6 +1,6 @@
 import { lerOrigem } from '@/lib/origem';
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, Check, Mail, AlertTriangle, Scissors, Wind, Hand, Flower2 } from 'lucide-react';
 import Seo from '@/components/Seo';
 import { PLANOS, DESCONTO_ANUAL } from '@/lib/seo';
@@ -9,6 +9,7 @@ import { supabase, temSupabase } from '@/lib/supabase';
 import PorqueConvecta, { textoRespostas } from '@/components/PorqueConvecta';
 import { enviarContacto } from '@/lib/contactos';
 import AbrirNoNavegador, { emBrowserDeApp } from '@/components/AbrirNoNavegador';
+import { PAINEL, urlDoPainel } from '@/lib/painel';
 
 /*
  * Começar — o registo da barbearia, sem ninguém do nosso lado.
@@ -68,8 +69,6 @@ function slugDe(nome) {
     .slice(0, 60);
 }
 
-const PAINEL = 'https://administrador.marcacoes.app';
-
 // 02/11/2026: os endereços que são nossos (igual a subdominio_reservado, CRIAR_BARBEARIA.sql).
 const RESERVADOS = ['www', 'admin', 'administrador', 'api', 'app', 'super', 'superadmin',
   'portal', 'painel', 'mail', 'email', 'static', 'cdn', 'assets', 'blog',
@@ -77,37 +76,6 @@ const RESERVADOS = ['www', 'admin', 'administrador', 'api', 'app', 'super', 'sup
 // 02/11/2026: um email a sério, não só um «@».
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/*
- * A SESSÃO VAI NO ENDEREÇO (15/10/2026). O site e o painel são domínios
- * diferentes e não partilham a sessão. Leva-se a sessão no fragmento (#),
- * no formato que o supabase-js do painel já sabe ler sozinho — e ele entra
- * sem escrever a palavra-passe outra vez. O fragmento nunca vai ao servidor.
- */
-/* 01/11/2026: no fim do registo. Fora do Instagram vai direto para o painel
-   (como sempre). Dentro do Instagram/Facebook/TikTok mostra-se o ecrã «Abre
-   no navegador» (o #… não sobrevive à passagem para o Chrome no Android).
-   02/11/2026: nesse caso a sessão JÁ NÃO viaja no endereço (?sessao= levava
-   os tokens para o histórico e para a área de transferência). Pede-se à
-   função ligacao-painel um código de uso único (1 hora) e o painel troca-o
-   por sessão em /entrar?token_hash=…&type=magiclink. */
-async function urlDoPainel(session) {
-  const h = sessaoNoEndereco(session).replace(/^#/, '');
-  if (!emBrowserDeApp()) return `${PAINEL}/entrar${h ? '#' + h : ''}`;
-  if (!session?.access_token) return `${PAINEL}/entrar`;
-  try {
-    const { data } = await supabase().functions.invoke('ligacao-painel', { body: {}, headers: { Authorization: `Bearer ${session.access_token}` } });
-    if (data?.token_hash) return `${PAINEL}/entrar?token_hash=${encodeURIComponent(data.token_hash)}&type=magiclink`;
-  } catch { /* sem código: entra com a palavra-passe */ }
-  return `${PAINEL}/entrar`;
-}
-function sessaoNoEndereco(session) {
-  if (!session?.access_token || !session?.refresh_token) return '';
-  const p = new URLSearchParams({
-    access_token: session.access_token, refresh_token: session.refresh_token,
-    expires_in: String(session.expires_in || 3600), token_type: 'bearer', type: 'signup',
-  });
-  return `#${p.toString()}`;
-}
 const ETAPAS = ['Plano', 'Negócio', 'Conta'];
 
 /* O tipo de negócio (10/10/2026). Vai para a função registar-barbearia, que
@@ -197,6 +165,26 @@ export default function Comecar() {
   const [erro, setErro] = useState('');
   const [feito, setFeito] = useState(false);
 
+  /*
+   * QUEM VEM DO PEDIDO DE PREÇO (27/12/2026, pedido do Diogo: «o formulário
+   * tem de dar acesso à construção da app»). Já disse o nome, o negócio, o
+   * telemóvel e, quase sempre, quantos são. Não se pergunta outra vez: começa
+   * no tipo de negócio e, se a equipa já se sabe, esse passo salta-se.
+   * Chega no estado da navegação e nunca no endereço — são dados pessoais.
+   */
+  const { state: vindoDe } = useLocation();
+  const [equipaSabida, setEquipaSabida] = useState(false);
+  useEffect(() => {
+    const p = vindoDe?.pedido;
+    if (!p) return;
+    const nome = String(p.negocio || '').trim();
+    setBarbearia(x => ({ ...x, nome }));
+    setConta(x => ({ ...x, nome: p.nome || '', email: p.email || '', telefone: p.telefone || '' }));
+    if (p.pessoas) { setBarbeiros(p.pessoas); setEquipaSabida(true); }
+    // Só passa à frente se o nome der um endereço; senão, corrige-o aqui.
+    if (slugDe(nome) && !RESERVADOS.includes(slugDe(nome))) setPasso(2);
+  }, []);
+
   // As quatro perguntas de entrada (PorqueConvecta). Mostram-se antes do
   // passo 1; as respostas ficam aqui ate haver conta a que as juntar.
   // 10/10/2026: as quatro perguntas de entrada sairam — o Diogo quer que o
@@ -250,7 +238,9 @@ export default function Comecar() {
    * unica maneira de saber ONDE se perde gente: se 100 escolhem o plano e 30
    * escrevem o nome, o problema e o passo 2, nao o site.
    */
-  const avancar = (n) => {
+  const avancar = (destino) => {
+    // O passo da equipa salta-se (para a frente e para trás) quando já se sabe.
+    const n = destino === 3 && equipaSabida ? (destino > passo ? 4 : 2) : destino;
     setErro('');
     if (n > passo) {
       if (passo === 1 && !barbearia.nome.trim()) return setErro('Escreve o nome do teu negócio.');
@@ -347,6 +337,7 @@ export default function Comecar() {
     if (!temSupabase()) return setErro('O registo não está disponível neste momento. Fala connosco pelo WhatsApp.');
 
     setAEnviar(true);
+    let aSair = false;   // a caminho do painel: o botão fica parado, para ninguém criar duas vezes
     try {
       const { data, error } = await supabase().auth.signUp({
         email: conta.email.trim().toLowerCase(),
@@ -405,6 +396,7 @@ export default function Comecar() {
        */
       if (data?.session) {
         enviarRespostas();
+        aSair = true;
         await irParaPainel(data.session);
         return;
       }
@@ -412,9 +404,10 @@ export default function Comecar() {
       enviarRespostas();
       setFeito(true);
     } catch (e) {
+      aSair = false;
       setErro(e.message || 'Não foi possível criar a conta.');
     } finally {
-      setAEnviar(false);
+      if (!aSair) setAEnviar(false);
     }
   }
 

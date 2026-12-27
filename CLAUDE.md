@@ -13,6 +13,13 @@ Regras que importam:
   no painel. Não há lembretes por SMS/WhatsApp, assinaturas, cupões nem
   testemunhos de clientes inventados. Pagamentos online existem desde 15/10/2026
   (Stripe Connect; incluídos no Profissional e Business, +4,99 €/mês no Essencial).
+  Os ícones a rolar da página inicial (`src/components/FuncionalidadesARolar.jsx`)
+  seguem a mesma regra: conferidos com o menu do painel a 27/12/2026.
+- **Todos os formulários de venda acabam a montar a app** (27/12/2026): o pedido
+  de preço leva ao `/comecar` com o que a pessoa já escreveu; o `/comecar` e o
+  `/experimenta` entram no painel já com sessão, por `src/lib/painel.js`. A
+  confirmação de email está desligada no Supabase: nunca mandar ninguém ver o
+  email se vier sessão.
 - **O preço está num sítio só:** `PRECO_MENSAL` / `PRECO_MENSAL_TEXTO` em
   `src/lib/seo.js`. Nunca escrever "24,99" à mão numa página.
 - **Contactos, morada, Instagram, endereços da demonstração:** `SITE` em

@@ -56,7 +56,7 @@ export default function AbrirNoNavegador({ url }) {
         </button>
         <div style={{ textAlign: 'left', fontSize: 14.5, lineHeight: 1.6, padding: '14px 16px', borderRadius: 14, background: 'var(--cv-card)', border: '1px solid var(--cv-linha)' }}>
           <b>Se não abrir sozinho:</b>
-          <ol style={{ margin: '6px 0 0', paddingLeft: 20 }}>
+          <ol style={{ margin: '6px 0 0', paddingLeft: 20, listStyle: 'decimal' }}>
             <li>Toca nos <b>três pontos (⋯)</b> {ehIOS() ? 'em cima, à direita' : 'no canto de cima'}.</li>
             <li>Escolhe <b>«Abrir no navegador externo»</b>{ehIOS() ? ' ou «Abrir no Safari»' : ''}.</li>
           </ol>
